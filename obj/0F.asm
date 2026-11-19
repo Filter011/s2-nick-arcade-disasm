@@ -25,9 +25,9 @@ Obj0F_Init:
 Obj0F_Cycle:
 		move.b	(v_jpadpress1).w,d0
 		btst	#bitC,d0			; has C been pressed?
-		beq.s	Obj0F_Toggle		; if not, branch
-		addq.b	#1,obFrame(a0)		; increment mappings
-		andi.b	#15,obFrame(a0)		; if above 16, reset
+		beq.s	Obj0F_Toggle			; if not, branch
+		addq.b	#1,obFrame(a0)			; increment mappings
+		andi.b	#15,obFrame(a0)			; if above 16, reset
 
 Obj0F_Toggle:
 		btst	#bitB,d0			; has B been pressed?

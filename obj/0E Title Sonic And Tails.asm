@@ -1,18 +1,18 @@
-;----------------------------------------------------
-; Object 0E - Sonic and Tails from the title screen
-;----------------------------------------------------
+; ---------------------------------------------------------------------------
+; Object 0E - Sonic and Tails on the title screen
+; ---------------------------------------------------------------------------
 
 Obj0E:
 		moveq	#0,d0
 		move.b	obRoutine(a0),d0
 		move.w	Obj0E_Index(pc,d0.w),d1
 		jmp	Obj0E_Index(pc,d1.w)
-; ---------------------------------------------------------------------------
-Obj0E_Index:	dc.w loc_B38E-Obj0E_Index
-		dc.w loc_B3D0-Obj0E_Index
-		dc.w loc_B3E4-Obj0E_Index
-		dc.w loc_B3FA-Obj0E_Index
-; ---------------------------------------------------------------------------
+; ===========================================================================
+Obj0E_Index:	dc.w	loc_B38E-Obj0E_Index
+		dc.w	loc_B3D0-Obj0E_Index
+		dc.w	loc_B3E4-Obj0E_Index
+		dc.w	loc_B3FA-Obj0E_Index
+; ===========================================================================
 
 loc_B38E:
 		addq.b	#2,obRoutine(a0)
