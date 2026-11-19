@@ -9,9 +9,9 @@ Obj0F:
 		jsr	Obj0F_Index(pc,d1.w)
 		bra.w	DisplaySprite
 ; ===========================================================================
-Obj0F_Index:	dc.w Obj0F_Init-Obj0F_Index
-		dc.w Obj0F_Cycle-Obj0F_Index
-		dc.w Obj0F_Cycle-Obj0F_Index
+Obj0F_Index:	dc.w	Obj0F_Init-Obj0F_Index
+		dc.w	Obj0F_Cycle-Obj0F_Index
+		dc.w	Obj0F_Cycle-Obj0F_Index
 ; ===========================================================================
 
 Obj0F_Init:
@@ -32,7 +32,7 @@ Obj0F_Cycle:
 Obj0F_Toggle:
 		btst	#bitB,d0			; has B been pressed?
 		beq.s	.donothing			; if not, branch
-		bchg	#0,(Two_player_mode_lo).w	; try turning on two player mode by changing bit 0
+		bchg	#0,(Two_player_mode+1).w	; try turning on two player mode by changing bit 0
 
 .donothing:
 		rts

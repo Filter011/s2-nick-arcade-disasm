@@ -2,9 +2,6 @@
 ; Subroutine to react to obColType(a0)
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-
 TouchResponse:
 		nop
 		jsrto	JmpTo_Touch_Rings
@@ -258,6 +255,10 @@ Touch_Hurt:
 
 
 HurtSonic:
+	if FixBugs
+		cmpa.w	#v_player,a0
+		bne.s	.hurtsidekick
+	endif
 		tst.b	(v_shield).w
 		bne.s	.hasshield
 		tst.w	(v_rings).w
@@ -271,6 +272,10 @@ HurtSonic:
 
 .hasshield:
 		move.b	#0,(v_shield).w
+
+	if FixBugs
+.hurtsidekick:
+	endif
 		move.b	#4,obRoutine(a0)
 		jsrto	JmpTo_Sonic_ResetOnFloor
 		bset	#1,obStatus(a0)

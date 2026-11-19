@@ -6,31 +6,31 @@ Size_of_SegaPCM:	equ $6978
 Size_of_DAC_driver_guess:	equ $1760
 
 ; Clocks
-Master_Clock:    equ 53693175
-M68000_Clock:    equ Master_Clock/7
-Z80_Clock:       equ Master_Clock/15
-FM_Sample_Rate:  equ M68000_Clock/(6*6*4)
-PSG_Sample_Rate: equ Z80_Clock/16
+Master_Clock:    	equ 53693175
+M68000_Clock:    	equ Master_Clock/7
+Z80_Clock:       	equ Master_Clock/15
+FM_Sample_Rate: 	equ M68000_Clock/(6*6*4)
+PSG_Sample_Rate:	equ Z80_Clock/16
 
 ; VDP addressses
 vdp_data_port:		equ $C00000
 vdp_control_port:	equ $C00004
-vdp_counter:	equ $C00008
+vdp_counter:		equ $C00008
 psg_input:		equ $C00011
 debug_reg:		equ $C0001C
 
 ; Z80 addresses
-z80_ram:	equ $A00000			; start of Z80 RAM
+z80_ram:		equ $A00000			; start of Z80 RAM
 z80_dac_timpani_pitch:	equ z80_ram+zTimpani_Pitch
-z80_dac_status:	equ z80_ram+zDAC_Status
-z80_dac_sample:	equ z80_ram+zDAC_Sample
-z80_ram_end:	equ $A02000			; end of non-reserved Z80 RAM
-ym2612_a0:	equ $A04000
-ym2612_d0:	equ $A04001
-ym2612_a1:	equ $A04002
-ym2612_d1:	equ $A04003
+z80_dac_status:		equ z80_ram+zDAC_Status
+z80_dac_sample:		equ z80_ram+zDAC_Sample
+z80_ram_end:		equ $A02000			; end of non-reserved Z80 RAM
+ym2612_a0:		equ $A04000
+ym2612_d0:		equ $A04001
+ym2612_a1:		equ $A04002
+ym2612_d1:		equ $A04003
 z80_bus_request:	equ $A11100
-z80_reset:	equ $A11200
+z80_reset:		equ $A11200
 
 ; I/O addresses
 console_version:	equ $A10001
@@ -47,23 +47,23 @@ expansion_control:	equ $A1000D
 
 ; Misc addresses
 sram_port:		equ $A130F1
-security_addr:	equ $A14000
+security_addr:		equ $A14000
 
 ; VRAM data
-vram_window:	equ $A000				; window namespace
-vram_fg:	equ $C000				; foreground namespace
-vram_bg:	equ $E000				; background namespace
-vram_fg_2p:	equ $A000				; foreground namespace
-vram_bg_2p:	equ $8000				; background namespace
-vram_sprites:	equ $F800				; sprite table
-vram_hscroll:	equ $FC00				; horizontal scroll table
-tile_size:	equ 8*8/2
+vram_window:		equ $A000				; window namespace
+vram_fg:		equ $C000				; foreground namespace
+vram_bg:		equ $E000				; background namespace
+vram_fg_2p:		equ $A000				; foreground namespace
+vram_bg_2p:		equ $8000				; background namespace
+vram_sprites:		equ $F800				; sprite table
+vram_hscroll:		equ $FC00				; horizontal scroll table
+tile_size:		equ 8*8/2
 plane_size_64x32:	equ 64*32*2
 
-palette_size:	equ $80
+palette_size:		equ $80
 
 ; Sonic 1 Constants
-S1_EndOfRom:	equ $80000			; Sonic 1 End of Rom size
+S1_EndOfRom:		equ $80000				; Sonic 1 End of Rom size
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -101,8 +101,8 @@ obAngle:	equ $26					; angle
 obSubtype:	equ $28					; object subtype
 obSolid:	equ ob2ndRout				; solid status flag
 
-top_solid_bit:	equ	$3E 			; the bit to check for top solidity (either $C or $E)
-lrb_solid_bit:	equ	$3F 			; the bit to check for left/right/bottom solidity (either $D or $F)
+top_solid_bit:	equ $3E					; the bit to check for top solidity (either $C or $E)
+lrb_solid_bit:	equ $3F					; the bit to check for left/right/bottom solidity (either $D or $F)
 
 obTopSolidBit:	equ $3E					; bit to check for top solidity (either $C or $E)
 obLRBSolidBit:	equ $3F					; bit to check for left/right/bottom solidity (either $D or $F)
@@ -187,18 +187,18 @@ sub9_y_pos	= subspr_data+next_subspr*7+2
 sub9_mapframe	= subspr_data+next_subspr*7+5
 
 ; Levels (zones)
-id_GHZ:	equ 0
-id_LZ:	equ 1
-id_CPZ:	equ 2
-id_MZ:	equ 2
-id_EHZ:	equ 3
-id_SLZ:	equ 3
-id_HPZ:	equ 4
-id_SYZ:	equ 4
-id_HTZ:	equ 5
-id_SBZ:	equ 5
+id_GHZ:		equ 0
+id_LZ:		equ 1
+id_CPZ:		equ 2
+id_MZ:		equ 2
+id_EHZ:		equ 3
+id_SLZ:		equ 3
+id_HPZ:		equ 4
+id_SYZ:		equ 4
+id_HTZ:		equ 5
+id_SBZ:		equ 5
 id_EndZ:	equ 6
-id_SS:	equ 7
+id_SS:		equ 7
 
 ; Levels (zone/act word combos)
 act1:		equ 0
@@ -252,15 +252,15 @@ id_EndZ_good:	equ (id_EndZ<<8)+act1	; $0600 (good ending, all emeralds)
 id_EndZ_bad:	equ (id_EndZ<<8)+act2	; $0601 (bad ending, not all emeralds)
 
 ; Colours
-cBlack:	equ $000				; colour black
-cWhite:	equ $EEE				; colour white
-cBlue:	equ $E00				; colour blue
-cGreen:	equ $0E0				; colour green
-cRed:	equ $00E				; colour red
+cBlack:		equ $000				; colour black
+cWhite:		equ $EEE				; colour white
+cBlue:		equ $E00				; colour blue
+cGreen:		equ $0E0				; colour green
+cRed:		equ $00E				; colour red
 cYellow:	equ cGreen+cRed				; colour yellow
-cAqua:	equ cGreen+cBlue			; colour aqua
+cAqua:		equ cGreen+cBlue			; colour aqua
 cMagenta:	equ cBlue+cRed				; colour magenta
-cCyan:	equ $880				; colour cyan
+cCyan:		equ $880				; colour cyan
 ; ---------------------------------------------------------------------------
 ; Controller Buttons
 
@@ -573,13 +573,13 @@ GameModeID_TitleScreen =	id(GameMode_TitleScreen) ; 4
 GameModeID_Demo =		id(GameMode_Demo)	; 8
 GameModeID_Level =		id(GameMode_Level)	; $C
 GameModeID_SpecialStage =	id(GameMode_SpecialStage) ; $10
-GameModeID_ContinueScreen:	equ $14			; $14 ; referenced despite it not existing
-GameModeID_S1Ending:		equ $18			; $18 ; referenced despite it not existing
-GameModeID_S1Credits:		equ $1C			; $1C ; referenced despite it not existing
-GameModeID_S1End: 			equ	GameModeID_S1Credits	; $1C ; referenced despite it not existing
-GameModeID_End: 			equ	GameModeID_SpecialStage	; $10
-GameModeFlag_TitleCard:		equ 7			; flag bit
-GameModeID_TitleCard:		equ 1<<GameModeFlag_TitleCard ; $80 ; flag mask
+GameModeID_ContinueScreen:	equ	$14			; $14 ; referenced despite it not existing
+GameModeID_S1Ending:		equ	$18			; $18 ; referenced despite it not existing
+GameModeID_S1Credits:		equ	$1C			; $1C ; referenced despite it not existing
+GameModeID_S1End:		equ	GameModeID_S1Credits	; $1C ; referenced despite it not existing
+GameModeID_End:			equ	GameModeID_SpecialStage	; $10
+GameModeFlag_TitleCard:		equ	7			; flag bit
+GameModeID_TitleCard:		equ	1<<GameModeFlag_TitleCard ; $80 ; flag mask
 
 ; ---------------------------------------------------------------------------
 
@@ -605,34 +605,34 @@ RAM_Start:
 Chunk_Table:		ds.w	64*$100			; 128x128 tile mappings ($8000 bytes)
 Chunk_Table_End:
 
-v_128x128:	equ	Chunk_Table
-v_128x128_end:	equ	Chunk_Table_End
+v_128x128:		equ	Chunk_Table
+v_128x128_end:		equ	Chunk_Table_End
 
 Level_Layout:		ds.b	$1000			; level layout buffer ($1000 bytes)
 Level_Layout_End:
 
-v_lvllayout:	equ	Level_Layout
+v_lvllayout:		equ	Level_Layout
 v_lvllayout_end:	equ	Level_Layout_End
-v_lvllayoutbg:	equ	Level_Layout+$80
+v_lvllayoutbg:		equ	Level_Layout+$80
 
 Block_Table:		ds.w	4*$300			; 16x16 tile mappings ($1800 bytes)
 Block_Table_End:
 
-v_16x16:	equ	Block_Table
-v_16x16_end:	equ	Block_Table_End
+v_16x16:		equ	Block_Table
+v_16x16_end:		equ	Block_Table_End
 
 TempArray_LayerDef:	ds.b	$200			; background scroll buffer
 Decomp_Buffer:		ds.b	$200			; Nemesis graphics decompression buffer
 Decomp_Buffer_End:
 
 v_bgscroll_buffer:	equ	TempArray_LayerDef
-v_ngfx_buffer:	equ	Decomp_Buffer
+v_ngfx_buffer:		equ	Decomp_Buffer
 v_ngfx_buffer_end:	equ	Decomp_Buffer_End
 
 Object_Display_Lists:	ds.b	$400			; sprite display queue, in order of priority
 Object_Display_Lists_End:
 
-v_spritequeue:	equ	Object_Display_Lists
+v_spritequeue:		equ	Object_Display_Lists
 v_spritequeue_end:	equ	Object_Display_Lists_End
 
 v_objspace:		ds.b	object_size*$80		; object variable space ($40 bytes per object)
@@ -642,88 +642,88 @@ v_objspace_end:
 Dynamic_Object_RAM_2P_End: equ v_objspace_end - ($C * 6) * object_size
 
 ; Title screen objects
-v_titlesonic:	equ v_objspace+object_size*1		; object variable space for Sonic in the title screen ($40 bytes)
-v_titletails:	equ v_objspace+object_size*2		; object variable space for the "SONIC TEAM PRESENTS" text ($40 bytes)
-v_pressstart:	equ v_objspace+object_size*2		; object variable space for the "PRESS START BUTTON" text ($40 bytes)
-v_titletm:	equ v_objspace+object_size*3		; object variable space for the trademark symbol ($40 bytes)
-v_ttlsonichide:	equ v_objspace+object_size*4		; object variable space for hiding part of Sonic ($40 bytes)
+v_titlesonic:		equ v_objspace+object_size*1		; object variable space for Sonic in the title screen ($40 bytes)
+v_titletails:		equ v_objspace+object_size*2		; object variable space for the "SONIC TEAM PRESENTS" text ($40 bytes)
+v_pressstart:		equ v_objspace+object_size*2		; object variable space for the "PRESS START BUTTON" text ($40 bytes)
+v_titletm:		equ v_objspace+object_size*3		; object variable space for the trademark symbol ($40 bytes)
+v_ttlsonichide:		equ v_objspace+object_size*4		; object variable space for hiding part of Sonic ($40 bytes)
 
 ; Level objects
-v_player:	equ v_objspace+object_size*0		; object variable space for Sonic ($40 bytes)
-v_player2:	equ v_objspace+object_size*1		; object variable space for Tails ($40 bytes)
-v_player2tails:	equ v_objspace+object_size*7		; object variable space for Tails' Tails ($40 bytes)
-v_hud:		equ v_objspace+object_size*14		; object variable space for the HUD ($40 bytes)
+v_player:		equ v_objspace+object_size*0		; object variable space for Sonic ($40 bytes)
+v_player2:		equ v_objspace+object_size*1		; object variable space for Tails ($40 bytes)
+v_player2tails:		equ v_objspace+object_size*7		; object variable space for Tails' Tails ($40 bytes)
+v_hud:			equ v_objspace+object_size*14		; object variable space for the HUD ($40 bytes)
 
-v_titlecard:	equ v_objspace+object_size*2		; object variable space for the title card ($100 bytes)
-v_ttlcardname:	equ v_titlecard+object_size*0		; object variable space for the title card zone name text ($40 bytes)
-v_ttlcardzone:	equ v_titlecard+object_size*1		; object variable space for the title card "ZONE" text ($40 bytes)
-v_ttlcardact:	equ v_titlecard+object_size*2		; object variable space for the title card act text ($40 bytes)
-v_ttlcardoval:	equ v_titlecard+object_size*3		; object variable space for the title card oval ($40 bytes)
+v_titlecard:		equ v_objspace+object_size*2		; object variable space for the title card ($100 bytes)
+v_ttlcardname:		equ v_titlecard+object_size*0		; object variable space for the title card zone name text ($40 bytes)
+v_ttlcardzone:		equ v_titlecard+object_size*1		; object variable space for the title card "ZONE" text ($40 bytes)
+v_ttlcardact:		equ v_titlecard+object_size*2		; object variable space for the title card act text ($40 bytes)
+v_ttlcardoval:		equ v_titlecard+object_size*3		; object variable space for the title card oval ($40 bytes)
 
 v_gameovertext1:	equ v_objspace+object_size*2		; object variable space for the "GAME"/"TIME" in "GAME OVER"/"TIME OVER" text ($40 bytes)
 v_gameovertext2:	equ v_objspace+object_size*3		; object variable space for the "OVER" in "GAME OVER"/"TIME OVER" text ($40 bytes)
 
-v_shieldobj:	equ v_objspace+object_size*6		; object variable space for the shield ($40 bytes)
-v_starsobj1:	equ v_objspace+object_size*8		; object variable space for the invincibility stars #1 ($40 bytes)
-v_starsobj2:	equ v_objspace+object_size*9		; object variable space for the invincibility stars #2 ($40 bytes)
-v_starsobj3:	equ v_objspace+object_size*10		; object variable space for the invincibility stars #3 ($40 bytes)
-v_starsobj4:	equ v_objspace+object_size*11		; object variable space for the invincibility stars #4 ($40 bytes)
+v_shieldobj:		equ v_objspace+object_size*6		; object variable space for the shield ($40 bytes)
+v_starsobj1:		equ v_objspace+object_size*8		; object variable space for the invincibility stars #1 ($40 bytes)
+v_starsobj2:		equ v_objspace+object_size*9		; object variable space for the invincibility stars #2 ($40 bytes)
+v_starsobj3:		equ v_objspace+object_size*10		; object variable space for the invincibility stars #3 ($40 bytes)
+v_starsobj4:		equ v_objspace+object_size*11		; object variable space for the invincibility stars #4 ($40 bytes)
 
-v_splash:	equ v_objspace+object_size*12		; object variable space for the water splash ($40 bytes)
-v_sonicbubbles:	equ v_objspace+object_size*13		; object variable space for the bubbles that come out of Sonic's mouth/drown countdown ($40 bytes)
-v_splash2P:	equ v_objspace+object_size*15		; object variable space for the water splash ($40 bytes)
-v_tailsbubbles:	equ v_objspace+object_size*16		; object variable space for the bubbles that come out of Tails' mouth/drown countdown ($40 bytes)
+v_splash:		equ v_objspace+object_size*12		; object variable space for the water splash ($40 bytes)
+v_sonicbubbles:		equ v_objspace+object_size*13		; object variable space for the bubbles that come out of Sonic's mouth/drown countdown ($40 bytes)
+v_splash2P:		equ v_objspace+object_size*15		; object variable space for the water splash ($40 bytes)
+v_tailsbubbles:		equ v_objspace+object_size*16		; object variable space for the bubbles that come out of Tails' mouth/drown countdown ($40 bytes)
 v_watersurface1:	equ v_objspace+object_size*30		; object variable space for the water surface #1 ($40 bytes)
 v_watersurface2:	equ v_objspace+object_size*31		; object variable space for the water surface #1 ($40 bytes)
 
-v_endcard:	equ v_objspace+object_size*23		; object variable space for the level results card ($1C0 bytes)
-v_endcardsonic:	equ v_endcard+object_size*0		; object variable space for the level results card "SONIC HAS" text ($40 bytes)
+v_endcard:		equ v_objspace+object_size*23		; object variable space for the level results card ($1C0 bytes)
+v_endcardsonic:		equ v_endcard+object_size*0		; object variable space for the level results card "SONIC HAS" text ($40 bytes)
 v_endcardpassed:	equ v_endcard+object_size*1		; object variable space for the level results card "PASSED" text ($40 bytes)
-v_endcardact:	equ v_endcard+object_size*2		; object variable space for the level results card act text ($40 bytes)
-v_endcardscore:	equ v_endcard+object_size*3		; object variable space for the level results card score tally ($40 bytes)
-v_endcardtime:	equ v_endcard+object_size*4		; object variable space for the level results card time bonus tally ($40 bytes)
-v_endcardring:	equ v_endcard+object_size*5		; object variable space for the level results card ring bonus tally ($40 bytes)
-v_endcardoval:	equ v_endcard+object_size*6		; object variable space for the level results card oval ($40 bytes)
+v_endcardact:		equ v_endcard+object_size*2		; object variable space for the level results card act text ($40 bytes)
+v_endcardscore:		equ v_endcard+object_size*3		; object variable space for the level results card score tally ($40 bytes)
+v_endcardtime:		equ v_endcard+object_size*4		; object variable space for the level results card time bonus tally ($40 bytes)
+v_endcardring:		equ v_endcard+object_size*5		; object variable space for the level results card ring bonus tally ($40 bytes)
+v_endcardoval:		equ v_endcard+object_size*6		; object variable space for the level results card oval ($40 bytes)
 
-v_lvlobjspace:	equ v_objspace+object_size*32		; level object variable space ($1800 bytes)
-v_lvlobjend:	equ v_lvlobjspace+object_size*96
-v_objend:	equ v_lvlobjend
+v_lvlobjspace:		equ v_objspace+object_size*32		; level object variable space ($1800 bytes)
+v_lvlobjend:		equ v_lvlobjspace+object_size*96
+v_objend:		equ v_lvlobjend
 
 ; Special Stage objects
-v_ssrescard:	equ v_objspace+object_size*23		; object variable space for the Special Stage results card ($140 bytes)
-v_ssrestext:	equ v_ssrescard+object_size*0		; object variable space for the Special Stage results card text ($40 bytes)
-v_ssresscore:	equ v_ssrescard+object_size*1		; object variable space for the Special Stage results card score tally ($40 bytes)
-v_ssresring:	equ v_ssrescard+object_size*2		; object variable space for the Special Stage results card ring bonus tally ($40 bytes)
-v_ssresoval:	equ v_ssrescard+object_size*3		; object variable space for the Special Stage results card oval ($40 bytes)
+v_ssrescard:		equ v_objspace+object_size*23		; object variable space for the Special Stage results card ($140 bytes)
+v_ssrestext:		equ v_ssrescard+object_size*0		; object variable space for the Special Stage results card text ($40 bytes)
+v_ssresscore:		equ v_ssrescard+object_size*1		; object variable space for the Special Stage results card score tally ($40 bytes)
+v_ssresring:		equ v_ssrescard+object_size*2		; object variable space for the Special Stage results card ring bonus tally ($40 bytes)
+v_ssresoval:		equ v_ssrescard+object_size*3		; object variable space for the Special Stage results card oval ($40 bytes)
 v_ssrescontinue:	equ v_ssrescard+object_size*4		; object variable space for the Special Stage results card continue icon ($40 bytes)
 v_ssresemeralds:	equ v_objspace+object_size*32		; object variable space for the emeralds in the Special Stage results ($180 bytes)
 
 ; Continue screen objects
-v_continuetext:	equ v_objspace+object_size*1		; object variable space for the continue screen text ($40 bytes)
+v_continuetext:		equ v_objspace+object_size*1		; object variable space for the continue screen text ($40 bytes)
 v_continuelight:	equ v_objspace+object_size*2		; object variable space for the continue screen light spot ($40 bytes)
-v_continueicon:	equ v_objspace+object_size*3		; object variable space for the continue screen icon ($40 bytes)
+v_continueicon:		equ v_objspace+object_size*3		; object variable space for the continue screen icon ($40 bytes)
 
 ; Ending objects
-v_endemeralds:	equ v_objspace+object_size*16		; object variable space for the emeralds in the ending ($180 bytes)
+v_endemeralds:		equ v_objspace+object_size*16		; object variable space for the emeralds in the ending ($180 bytes)
 v_endemeralds_end:	equ v_objspace+object_size*32
-v_endlogo:	equ v_objspace+object_size*16		; object variable space for the logo in the ending ($40 bytes)
+v_endlogo:		equ v_objspace+object_size*16		; object variable space for the logo in the ending ($40 bytes)
 
 ; Credits objects
-v_credits:	equ v_objspace+object_size*2		; object variable space for the credits text ($40 bytes)
-v_endeggman:	equ v_objspace+object_size*2		; object variable space for Eggman after the credits ($40 bytes)
-v_tryagain:	equ v_objspace+object_size*3		; object variable space for the "TRY AGAIN" text ($40 bytes)
-v_eggmanchaos:	equ v_objspace+object_size*32		; object variable space for the emeralds juggled by Eggman ($180 bytes)
+v_credits:		equ v_objspace+object_size*2		; object variable space for the credits text ($40 bytes)
+v_endeggman:		equ v_objspace+object_size*2		; object variable space for Eggman after the credits ($40 bytes)
+v_tryagain:		equ v_objspace+object_size*3		; object variable space for the "TRY AGAIN" text ($40 bytes)
+v_eggmanchaos:		equ v_objspace+object_size*32		; object variable space for the emeralds juggled by Eggman ($180 bytes)
 
 Primary_Collision:	ds.b	$600
 Primary_Collision_End:
 
-v_colladdr1:	equ		Primary_Collision
+v_colladdr1:		equ	Primary_Collision
 v_colladdr1_end:	equ	Primary_Collision_End
 
 Secondary_Collision:	ds.b	$600
 Secondary_Collision_End:
 
-v_colladdr2:	equ		Secondary_Collision
+v_colladdr2:		equ	Secondary_Collision
 v_colladdr2_end:	equ	Secondary_Collision_End
 
 VDP_Command_Buffer:	ds.w	7*$12			; stores 18 ($12) VDP commands to issue the next time ProcessDMAQueue is called
@@ -759,10 +759,10 @@ Camera_BG3_X_pos:	ds.l	1			; unused (only initialised at beginning of level)?
 Camera_BG3_Y_pos:	ds.l	1			; unused (only initialised at beginning of level)?
 Camera_Positions_End:
 
-v_screenposx:	equ	Camera_X_pos
-v_screenposy:	equ	Camera_Y_pos
-v_bgscreenposx:	equ	Camera_BG_X_pos
-v_bgscreenposy:	equ	Camera_BG_Y_pos
+v_screenposx:		equ	Camera_X_pos
+v_screenposy:		equ	Camera_Y_pos
+v_bgscreenposx:		equ	Camera_BG_X_pos
+v_bgscreenposy:		equ	Camera_BG_Y_pos
 v_bg2screenposx:	equ	Camera_BG2_X_pos
 v_bg2screenposy:	equ	Camera_BG2_Y_pos
 v_bg3screenposx:	equ	Camera_BG3_X_pos
@@ -861,10 +861,10 @@ Camera_Min_Y_pos:	ds.w	1
 Camera_Max_Y_pos:	ds.w	1
 Camera_Boundaries_End:
 
-v_limitleft2:	equ		Camera_Min_X_pos
-v_limitright2:	equ		Camera_Max_X_pos
-v_limittop2:	equ		Camera_Min_Y_pos
-v_limitbtm2:	equ		Camera_Max_Y_pos
+v_limitleft2:		equ	Camera_Min_X_pos
+v_limitright2:		equ	Camera_Max_X_pos
+v_limittop2:		equ	Camera_Min_Y_pos
+v_limitbtm2:		equ	Camera_Max_Y_pos
 
 Camera_Delay:
 Horiz_scroll_delay_val:	ds.w	1			; if its value is a, where a != 0, X scrolling will be based on the player's X position a-1 frames ago
@@ -930,7 +930,7 @@ v_bg3scrposy_vdp:	ds.w	1
 v_bg3scrposx_vdp:	ds.w	1
 			ds.b	2			; unused
 v_hbla_hreg:		ds.w	1			; VDP H.interrupt register buffer (8Axx)
-v_hbla_line:	equ v_hbla_hreg+1			; screen line where water starts and palette is changed by HBlank
+v_hbla_line:		equ	v_hbla_hreg+1		; screen line where water starts and palette is changed by HBlank
 v_pfade_start:		ds.b	1			; palette fading - start position in bytes
 v_pfade_size:		ds.b	1			; palette fading - number of colours
 
@@ -976,7 +976,7 @@ v_levelvariables:					; variables that are reset between levels
 Tails_unused1:		ds.w	1			; set to 0 in Tails_Control, otherwise unused
 Tails_control_counter:	ds.w	1
 Tails_respawn_counter:	ds.w	1
-Tails_unused_counter:	ds.w	1		; apart of an unused routine for Tails's CPU.
+Tails_unused_counter:	ds.w	1			; apart of an unused routine for Tails's CPU.
 Tails_CPU_routine:	ds.w	1
 			ds.b	6			; unused
 
@@ -988,7 +988,7 @@ Ring_start_addr_P2:	ds.w	1
 Ring_end_addr_P2:	ds.w	1
 			ds.b	6			; unused
 
-Screen_redraw_flag:		ds.b	1
+Screen_redraw_flag:	ds.b	1
 CPZ_UnkScroll_Timer:	ds.b	1
 			ds.b	$E			; unused
 
@@ -1048,7 +1048,7 @@ Demo_press_counter:	ds.b	1			; frames remaining until next button press, for pla
 			ds.b	1			; $FFFFF793 ; seems unused
 PalChangeSpeed:		ds.w	1
 Collision_addr:		ds.l	1
-v_collindex:	equ	Collision_addr
+v_collindex:		equ	Collision_addr
 v_palss_num:		ds.w	1			; palette cycling in Special Stage - reference number
 v_palss_time:		ds.w	1			; palette cycling in Special Stage - time until next change
 v_palss_index:		ds.w	1			; palette cycling in Special Stage - index into palette cycle 2 (unused?)
@@ -1099,27 +1099,27 @@ v_levelvariables_end:
 Sprite_Table:		ds.b	$280			; Sprite attribute table buffer
 Sprite_Table_end:
 
-v_palette_water_fading:	equ Sprite_Table_end-palette_size	; duplicate underwater palette, used for transitions ($80 bytes)
+v_palette_water_fading:	equ	Sprite_Table_end-palette_size	; duplicate underwater palette, used for transitions ($80 bytes)
 
 v_palette_water:	; main underwater palette
-v_palette_water_line_1:	ds.b $20
-v_palette_water_line_2:	ds.b $20
-v_palette_water_line_3:	ds.b $20
-v_palette_water_line_4:	ds.b $20
+v_palette_water_line_1:	ds.b	$20
+v_palette_water_line_2:	ds.b	$20
+v_palette_water_line_3:	ds.b	$20
+v_palette_water_line_4:	ds.b	$20
 v_palette_water_end:
 
 v_palette:		; main palette
-v_palette_line_1:	ds.b $20
-v_palette_line_2:	ds.b $20
-v_palette_line_3:	ds.b $20
-v_palette_line_4:	ds.b $20
+v_palette_line_1:	ds.b	$20
+v_palette_line_2:	ds.b	$20
+v_palette_line_3:	ds.b	$20
+v_palette_line_4:	ds.b	$20
 v_palette_end:
 
 v_palette_fading:	; duplicate palette, used for transitions
-v_palette_fading_line_1:ds.b $20
-v_palette_fading_line_2:ds.b $20
-v_palette_fading_line_3:ds.b $20
-v_palette_fading_line_4:ds.b $20
+v_palette_fading_line_1:ds.b	$20
+v_palette_fading_line_2:ds.b	$20
+v_palette_fading_line_3:ds.b	$20
+v_palette_fading_line_4:ds.b	$20
 v_palette_fading_end:
 
 v_objstate:		ds.b	$C0			; object state list
@@ -1137,7 +1137,7 @@ Debug_Speed:		ds.b	1			; (1 byte)
 
 Vint_runcount:		ds.l	1			; (4 bytes)
 
-Current_ZoneAndAct:	equ Current_Zone
+Current_ZoneAndAct:	equ	Current_Zone
 Current_Zone:
 v_zone:			ds.b	1			; (1 byte)
 Current_Act:
@@ -1145,7 +1145,7 @@ v_act:			ds.b	1			; (1 byte)
 v_lives:		ds.b	1			; (1 byte)
 			ds.b	1			; unused
 v_air:			ds.w	1			; air remaining while underwater
-v_airbyte:	equ v_air+1					; low byte for air
+v_airbyte:		equ	v_air+1			; low byte for air
 v_lastspecial:		ds.b	1			; last special stage number
 			ds.b	1			; unused
 v_continues:		ds.b	1			; number of continues
@@ -1157,11 +1157,11 @@ f_ringcount:		ds.b	1			; ring counter update flag
 f_timecount:		ds.b	1			; time counter update flag
 f_scorecount:		ds.b	1			; score counter update flag
 v_rings:		ds.w	1			; rings
-v_ringbyte:	equ v_rings+1					; low byte for rings
+v_ringbyte:		equ	v_rings+1		; low byte for rings
 v_time:			ds.l	1			; time
-v_timemin:	equ v_time+1					; time - minutes
-v_timesec:	equ v_time+2					; time - seconds
-v_timecent:	equ v_time+3					; time - centiseconds
+v_timemin:		equ	v_time+1		; time - minutes
+v_timesec:		equ	v_time+2		; time - seconds
+v_timecent:		equ	v_time+3		; time - centiseconds
 v_score:		ds.l	1			; score
 			ds.b	2			; unused
 v_shield:		ds.b	1			; shield status (00 = no; 01 = yes)
@@ -1227,7 +1227,6 @@ f_creditscheat:		ds.b	1			; hidden credits & press start cheat flag
 v_title_dcount:		ds.w	1			; number of times the d-pad is pressed on title screen
 v_title_ccount:		ds.w	1			; number of times C is pressed on title screen
 Two_player_mode:	ds.w	1
-Two_player_mode_lo:	equ Two_player_mode+1
 word_FFEA:		ds.w	1
 v_objstate_debug:	ds.w	1			; a copy of v_objstate, earlier code suggests it was used for debug mode
 Obj_respawn_index_P2_debug:	ds.w	1	; a copy of Obj_respawn_index_P2, earlier code suggests it was used for debug mode
@@ -1247,22 +1246,22 @@ v_ram_end:
 	dephase
 
 ; Special stage
-v_ssangle:		equ ramaddr($FFFFF780)
-v_ssrotate:		equ ramaddr($FFFFF782)
-v_ssbuffer1:		equ v_ram_start
-v_ssblockbuffer:		equ v_ssbuffer1+$1020		; ($2000 bytes)
-v_ssblockbuffer_end:	equ v_ssblockbuffer+$80*$40
-v_ssbuffer2:		equ v_ram_start+$4000
-v_ssblocktypes:		equ v_ssbuffer2
-v_ssitembuffer:		equ v_ssbuffer2+$400		; ($100 bytes)
-v_ssitembuffer_end:	equ v_ssitembuffer+$100
-v_ssbuffer3:		equ v_ram_start+$8000
-v_ssscroll_buffer:	equ v_ngfx_buffer+$100
+v_ssangle:		equ	ramaddr($FFFFF780)
+v_ssrotate:		equ	ramaddr($FFFFF782)
+v_ssbuffer1:		equ	v_ram_start
+v_ssblockbuffer:	equ	v_ssbuffer1+$1020	; ($2000 bytes)
+v_ssblockbuffer_end:	equ	v_ssblockbuffer+$80*$40
+v_ssbuffer2:		equ	v_ram_start+$4000
+v_ssblocktypes:		equ	v_ssbuffer2
+v_ssitembuffer:		equ	v_ssbuffer2+$400	; ($100 bytes)
+v_ssitembuffer_end:	equ	v_ssitembuffer+$100
+v_ssbuffer3:		equ	v_ram_start+$8000
+v_ssscroll_buffer:	equ	v_ngfx_buffer+$100
 
 ; Error handler
 	phase v_objstate
 v_regbuffer:	ds.b	$40			; stores registers d0-a7 during an error event
-v_spbuffer:		ds.l	1			; stores most recent sp address
+v_spbuffer:	ds.l	1			; stores most recent sp address
 v_errortype:	ds.b	1			; error type
 	dephase
 	!org 0
@@ -1423,7 +1422,7 @@ boss_fz_end:	equ boss_fz_x+$2B0
 
 ; Shared
 ArtTile_GHZ_MZ_Swing:		equ $380
-ArtTile_GHZ_Swing:	equ $4D0
+ArtTile_GHZ_Swing:		equ $4D0
 ArtTile_MZ_SYZ_Caterkiller:	equ $4FF
 ArtTile_GHZ_SLZ_Smashable_Wall:	equ $50F
 
@@ -1653,7 +1652,7 @@ ArtTile_Art_Flowers2:		equ $396
 ArtTile_Art_Flowers3:		equ $398
 ArtTile_Art_Flowers4:		equ $39A
 ArtTile_HTZ:			equ ArtTile_Level+$1FC
-ArtTile_EHZ_Shield:			equ $560
+ArtTile_EHZ_Shield:		equ $560
 
 ; CPZ
 ArtTile_CPZ_Buildings:		equ $3D0
@@ -1693,7 +1692,7 @@ ArtTile_Art_EHZMountains:	equ $500
 
 ; EHZ boss
 ArtTile_ArtNem_Eggpod_1:	equ $460
-ArtTile_ArtNem_EHZBoss:	equ $4C0
+ArtTile_ArtNem_EHZBoss:		equ $4C0
 ArtTile_ArtNem_EggChoppers:	equ $540
 
 ; CPZ
@@ -1704,7 +1703,7 @@ ArtTile_CPZ_Water_Surface:	equ $440
 ; CPZ boss
 ArtTile_ArtNem_EggpodJets_1:	equ $418
 ArtTile_ArtNem_Eggpod_3:	equ $420
-ArtTile_ArtNem_CPZBoss:	equ $500
+ArtTile_ArtNem_CPZBoss:		equ $500
 ArtTile_ArtNem_BossSmoke_1:	equ $570
 
 ; HPZ
@@ -1719,7 +1718,7 @@ ArtTile_HTZ_Seesaw:		equ $3CE
 ArtTile_Sol:			equ $3DE
 ArtTile_HtzZipline:		equ $3E6
 ArtTile_HtzValveBarrier:	equ $426
-ArtTile_HTZMountains:	equ $500
+ArtTile_HTZMountains:		equ $500
 ArtTile_Spiker:			equ $520
 
 ; Unused
