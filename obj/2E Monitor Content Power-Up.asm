@@ -15,7 +15,7 @@ Obj2E_Index:	dc.w loc_B04E-Obj2E_Index
 
 loc_B04E:
 		addq.b	#2,obRoutine(a0)
-		move.w	#make_art_tile(ArtTile_Monitor,0,0),obGfx(a0)
+		move.w	#ArtTile_Monitor,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#$24,obRender(a0)
 		move.b	#3,obPriority(a0)
@@ -48,7 +48,7 @@ sub_B098:
 
 loc_B0AC:
 		addq.b	#2,obRoutine(a0)
-		move.w	#29,obTimeFrame(a0)
+		move.w	#30-1,obTimeFrame(a0)
 		moveq	#0,d0
 		move.b	obAnim(a0),d0
 		add.w	d0,d0
@@ -57,7 +57,8 @@ loc_B0AC:
 ; End of function sub_B098
 
 ; ---------------------------------------------------------------------------
-Monitor_Subroutines:dc.w Monitor_Null-Monitor_Subroutines
+Monitor_Subroutines:
+		dc.w Monitor_Null-Monitor_Subroutines
 		dc.w Monitor_SonicLife-Monitor_Subroutines
 		dc.w Monitor_TailsLife-Monitor_Subroutines
 		dc.w Monitor_Null-Monitor_Subroutines

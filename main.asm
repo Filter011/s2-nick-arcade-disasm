@@ -195,13 +195,13 @@ ClearRAMLoop:
 		dbf	d6,ClearRAMLoop
 		move.l	(a5)+,(a4)
 		move.l	(a5)+,(a4)
-		moveq	#bytesToLcnt($80),d3
+		moveq	#($80)/4-1,d3
 
 ClearCRAMLoop:
 		move.l	d0,(a3)
 		dbf	d3,ClearCRAMLoop
 		move.l	(a5)+,(a4)
-		moveq	#bytesToLcnt($50),d4
+		moveq	#($50)/4-1,d4
 
 ClearVSRAMLoop:
 		move.l	d0,(a3)
@@ -219,7 +219,7 @@ PortC_OK:
 		bra.s	GameProgram
 ; ---------------------------------------------------------------------------
 InitValues:	dc.w $8000
-		dc.w bytesToLcnt(v_ram_end-v_ram_start)
+		dc.w (v_ram_end-v_ram_start)/4-1
 		dc.w $100
 
 		dc.l z80_ram				; Z80 RAM start	location
@@ -325,16 +325,16 @@ ChecksumLoop:
 		cmp.l	a0,d0
 		bhs.s	ChecksumLoop
 		movea.l	#Checksum,a1		; read the checksum
-		cmp.w	(a1),d1				; compare correct checksum to one in ROM
+		cmp.w	(a1),d1			; compare correct checksum to one in ROM
 	if 0
 		bne.w	ChecksumError		; if not equal to the one in ROM, checksum error
 	else
-		nop							; and do absolutely nothing with it
+		nop				; and do absolutely nothing with it
 		nop
 	endif
 		lea	(v_crossresetram).w,a6
 		moveq	#0,d7
-		move.w	#bytesToLcnt(v_ram_end-v_crossresetram),d6
+		move.w	#(v_ram_end-v_crossresetram)/4-1,d6
 
 loc_350:
 		move.l	d7,(a6)+
@@ -347,7 +347,7 @@ loc_350:
 GameInit:
 		lea	(v_ram_start&$FFFFFF).l,a6
 		moveq	#0,d7
-		move.w	#bytesToLcnt(v_crossresetram-v_ram_start),d6
+		move.w	#(v_crossresetram-v_ram_start)/4-1,d6
 
 .clrRAM:
 		move.l	d7,(a6)+
@@ -375,7 +375,7 @@ GameMode_SpecialStage:	bra.w	SpecialStage		; Special Stage play mode ($10)
 ChecksumError:
 		bsr.w	VDPSetupGame
 		move.l	#$C0000000,(vdp_control_port).l
-		moveq	#bytesToWcnt(palette_size),d7
+		moveq	#(palette_size)/2-1,d7
 
 Checksum_Red:
 		move.w	#cRed,(vdp_data_port).l
@@ -477,7 +477,7 @@ ShowErrorMsg:
 		lea	(vdp_data_port).l,a6
 		locVRAM	ArtTile_Error_Handler_Font*tile_size
 		lea	(Art_Text).l,a0
-		move.w	#bytesToWcnt(Art_Text_End-Art_Text-tile_size),d1 ; strangely, this does not load the final tile
+		move.w	#(Art_Text_End-Art_Text-tile_size)/2-1,d1 ; strangely, this does not load the final tile
 
 .loadgfx:
 		move.w	(a0)+,(a6)
@@ -752,8 +752,6 @@ loc_D48:
 ; Subroutine to run a demo for an amount of time
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; Demo_Time:
 Do_Updates:
 		bsr.w	LoadTilesAsYouMove
@@ -937,9 +935,6 @@ Hint_SoundDriver:
 ; Subroutine to initialize joypads
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-
 JoypadInit:
 		stopZ80
 		waitZ80
@@ -954,9 +949,6 @@ JoypadInit:
 ; ---------------------------------------------------------------------------
 ; Subroutine to read joypad input, and send it to the RAM
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 ReadJoypads:
 		lea	(v_jpadhold1).w,a0		; address where joypad states are written
@@ -994,7 +986,7 @@ VDPSetupGame:
 		lea	(vdp_control_port).l,a0
 		lea	(vdp_data_port).l,a1
 		lea	(VDPSetupArray).l,a2
-		moveq	#bytesToWcnt(VDPSetupArray_End-VDPSetupArray),d7
+		moveq	#(VDPSetupArray_End-VDPSetupArray)/2-1,d7
 
 VDP_Loop:
 		move.w	(a2)+,(a0)
@@ -1007,7 +999,7 @@ VDP_Loop:
 		move.w	d0,(a1)
 		move.w	d0,(a1)
 		move.l	#$C0000000,(vdp_control_port).l	; write to CRAM port
-		move.w	#bytesToWcnt(palette_size),d7	; get palette size
+		move.w	#(palette_size)/2-1,d7	; get palette size
 
 VDP_ClrCRAM:
 		move.w	d0,(a1)
@@ -1067,8 +1059,6 @@ ClearScreen:
 ; Subroutine to load the compressed DAC driver
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; loc_380
 DACDriverLoad:
 		nop
@@ -1115,7 +1105,6 @@ QueueSound3:
 		move.b	d0,(v_snddriver_ram.v_soundqueue2).w
 		rts
 ; End of functions QueueSound3
-
 
 		include	"_Include/PauseGame.asm"
 
@@ -1169,7 +1158,6 @@ PlaneMapToVRAM_H40_TileLoop:
 		include "_Include/DMA Queue.asm"
 		include "_Include/Nemesis Decompression.asm"
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 ; ---------------------------------------------------------------------------
 ; Subroutine to load pattern load cues (aka to queue pattern load requests)
 ; ---------------------------------------------------------------------------
@@ -1254,7 +1242,7 @@ loc_16C8:
 
 ClearPLC:
 		lea	(v_plc_buffer).w,a2
-		moveq	#bytesToLcnt(v_plc_buffer_end-v_plc_buffer),d0
+		moveq	#(v_plc_buffer_end-v_plc_buffer)/4-1,d0
 
 loc_16D4:
 		clr.l	(a2)+
@@ -1266,8 +1254,6 @@ loc_16D4:
 ; ---------------------------------------------------------------------------
 ; Subroutine to use graphics listed in a pattern load cue
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; RunPLC:
 RunPLC_RAM:
@@ -1376,7 +1362,7 @@ locret_17CA:
 ; loc_17CC:
 ProcessDPLC_Pop:
 		lea	(v_plc_buffer).w,a0
-		moveq	#bytesToLcnt(v_plc_buffer_only_end-v_plc_buffer-6),d0
+		moveq	#(v_plc_buffer_only_end-v_plc_buffer-6)/4-1,d0
 
 loc_17D2:
 		move.l	6(a0),(a0)+
@@ -1404,9 +1390,6 @@ loc_17D2:
 ; Subroutine to execute a pattern load cue directly from the ROM
 ; rather than loading them into the queue first
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 QuickPLC:
 		lea	(ArtLoadCues).l,a1
@@ -1460,8 +1443,6 @@ Pal_HPZCyc2:	binclude "palette/HPZ Underwater Cycle.bin"
 ; Subroutine to fade in from black
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; Pal_FadeTo:
 Pal_FadeFromBlack:
 		move.w	#$3F,(v_pfade_start).w
@@ -1491,9 +1472,6 @@ loc_216C:
 ; ---------------------------------------------------------------------------
 ; Subroutine to update all colours once
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 Pal_FadeIn:
 		moveq	#0,d0
@@ -1528,9 +1506,6 @@ locret_21C0:
 ; ---------------------------------------------------------------------------
 ; Subroutine to update a single colour once
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 Pal_AddColor:
 		move.w	(a1)+,d2
@@ -1569,8 +1544,6 @@ Pal_AddNone:
 ; Subroutine to fade out to black
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; Pal_FadeFrom:
 Pal_FadeToBlack:
 		move.w	#$3F,(v_pfade_start).w
@@ -1588,9 +1561,6 @@ loc_21F8:
 ; ---------------------------------------------------------------------------
 ; Subroutine to update all colours once
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 Pal_FadeOut:
 		moveq	#0,d0
@@ -1618,9 +1588,6 @@ loc_2234:
 ; ---------------------------------------------------------------------------
 ; Subroutine to update a single colour once
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 Pal_DecColor:
 		move.w	(a0),d2
@@ -2060,8 +2027,6 @@ Pal_S1Ending:	binclude	"palette/S1 Ending.bin"
 ; Subroutine to perform vertical synchronization
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; DelayProgram:
 WaitForVint:
 		enable_ints
@@ -2077,8 +2042,6 @@ loc_2C88:
 ; d0 = (RNG & $FFFF0000) | ((RNG*41 & $FFFF) + ((RNG*41 & $FFFF0000) >> 16))
 ; RNG = ((RNG*41 + ((RNG*41 & $FFFF) << 16)) & $FFFF0000) | (RNG*41 & $FFFF)
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; PseudoRandomNumber:
 RandomNumber:
@@ -2114,9 +2077,6 @@ loc_2C9C:
 ; d1 = output word = 255 * cosine(angle)
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-
 CalcSine:
 		andi.w	#$FF,d0
 		add.w	d0,d0
@@ -2137,9 +2097,6 @@ Sine_Data:	binclude "misc/sinewave.bin"
 ; d2 = input y
 ; d0 = output angle (360 degrees == 256)
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 CalcAngle:
 		movem.l	d3-d4,-(sp)
@@ -2230,7 +2187,7 @@ SegaScreen:
 		bsr.w	NemDec
 		lea	(v_ram_start).l,a1
 		lea	(Eni_SegaLogo).l,a0
-		move.w	#make_art_tile(ArtTile_Sega_Tiles,0,0),d0
+		move.w	#ArtTile_Sega_Tiles,d0
 		bsr.w	EniDec
 
 		copyTilemap	v_ram_start,vram_bg+$510,24,8
@@ -2317,7 +2274,7 @@ TitleScreen:
 		lea	(vdp_data_port).l,a6
 		locVRAM	ArtTile_Level_Select_Font*tile_size,4(a6)
 		lea	(Art_Text).l,a5
-		move.w	#bytesToWcnt(Art_Text_End-Art_Text),d1
+		move.w	#(Art_Text_End-Art_Text)/2-1,d1
 
 loc_32C4:
 		move.w	(a5)+,(a6)
@@ -2334,21 +2291,21 @@ loc_32C4:
 		disable_ints
 		lea	(v_ram_start).l,a1
 		lea	(Eni_TitleMap).l,a0
-		move.w	#make_art_tile(ArtTile_Title_Foreground,0,0),d0
+		move.w	#ArtTile_Title_Foreground,d0
 		bsr.w	EniDec
 
 		copyTilemap	v_ram_start,vram_fg,40,28
 
 		lea	(v_ram_start).l,a1
 		lea	(Eni_TitleBg1).l,a0
-		move.w	#make_art_tile(ArtTile_Title_Foreground,0,0),d0
+		move.w	#ArtTile_Title_Foreground,d0
 		bsr.w	EniDec
 
 		copyTilemap	v_ram_start,vram_bg,32,28
 
 		lea	(v_ram_start).l,a1
 		lea	(Eni_TitleBg2).l,a0
-		move.w	#make_art_tile(ArtTile_Title_Foreground,0,0),d0
+		move.w	#ArtTile_Title_Foreground,d0
 		bsr.w	EniDec
 
 		copyTilemap	v_ram_start,vram_bg+64,32,28
@@ -2458,7 +2415,7 @@ Title_CheckLvlSel:
 		disable_ints
 		lea	(vdp_data_port).l,a6
 		move.l	#$60000003,(vdp_control_port).l
-		move.w	#bytesToLcnt($1000),d1
+		move.w	#($1000)/4-1,d1
 
 LevelSelect_ClearVRAM:
 		move.l	d0,(a6)
@@ -2480,7 +2437,7 @@ LevelSelect:
 		beq.s	LevelSelect
 		move.w	#0,(Two_player_mode).w	; disable 2P mode
 		btst	#bitB,(v_jpadhold1).w	; is button B held?
-		beq.s	.NotHeld	; if not, branch
+		beq.s	.NotHeld		; if not, branch
 		move.w	#1,(Two_player_mode).w	; enable 2P mode
 
 .NotHeld:
@@ -2862,7 +2819,7 @@ LevelSelect_Text:
 UnknownSub_1:
 		lea	(v_ram_start).l,a1
 		; This contains a size of block data that is 0x5D8 in size.
-		move.w	#bytesToWcnt($5D8),d2
+		move.w	#($5D8)/2-1,d2
 
 loc_3A3A:
 		move.w	(a1),d0
@@ -2880,7 +2837,7 @@ UnknownSub_2:
 		lea	(RAM_debug_start).l,a1
 		lea	(RAM_debug_start+$80).l,a2
 		lea	(v_ram_start).l,a3
-		move.w	#bytesToWcnt($80),d1
+		move.w	#($80)/2-1,d1
 
 loc_3A68:
 		bsr.w	UnknownSub_4
@@ -2888,12 +2845,12 @@ loc_3A68:
 		dbf	d1,loc_3A68
 		lea	(RAM_debug_start).l,a1
 		lea	(v_ram_start&$FFFFFF).l,a2
-		move.w	#bytesToWcnt($80),d1
+		move.w	#($80)/2-1,d1
 
 loc_3A84:
 		move.w	#0,(a2)+
 		dbf	d1,loc_3A84
-		move.w	#bytesToWcnt($7F80),d1
+		move.w	#($7F80)/2-1,d1
 
 loc_3A90:
 		move.w	(a1)+,(a2)+
@@ -2904,7 +2861,7 @@ loc_3A90:
 UnknownSub_3:
 		lea	(RAM_debug_start).l,a1
 		lea	(v_ram_start).l,a3
-		moveq	#bytesToLcnt($80),d0
+		moveq	#($80)/4-1,d0
 
 loc_3AA6:
 		move.l	(a1)+,(a3)+
@@ -2919,7 +2876,7 @@ loc_3AB8:
 
 loc_3AC0:
 		movem.l	a1-a3,-(sp)
-		move.w	#bytesToWcnt($80),d0
+		move.w	#($80)/2-1,d0
 
 loc_3AC8:
 		cmpm.w	(a1)+,(a3)+
@@ -2935,7 +2892,7 @@ loc_3ADE:
 		movem.l	(sp)+,a1-a3
 		adda.w	#$80,a3
 		dbf	d6,loc_3AC0
-		moveq	#bytesToLcnt($80),d0
+		moveq	#($80)/4-1,d0
 
 loc_3AEC:
 		move.l	(a1)+,(a3)+
@@ -2950,7 +2907,7 @@ loc_3AF8:
 
 
 UnknownSub_4:
-		moveq	#bytesToXcnt($280,$50),d0
+		moveq	#($280)/$50-1,d0
 
 loc_3AFC:
 		move.l	(a3)+,(a1)+
@@ -3020,11 +2977,11 @@ loc_3BB0:
 		bsr.w	LoadPLC
 
 loc_3BB6:
-		clearRAM v_spritequeue,v_spritequeue_end
-		clearRAM v_objspace,v_objend
-		clearRAM v_misc_variables,v_misc_variables_end
-		clearRAM v_levelvariables,v_levelvariables_end
-		clearRAM v_timingvariables,v_timingvariables_end
+		clearRAM	v_spritequeue,v_spritequeue_end
+		clearRAM	v_objspace,v_objend
+		clearRAM	v_misc_variables,v_misc_variables_end
+		clearRAM	v_levelvariables,v_levelvariables_end
+		clearRAM	v_timingvariables,v_timingvariables_end
 
 		cmpi.b	#id_HPZ,(Current_Zone).w	; are we on Hidden Palace Zone?
 		bne.s	.skipwater		; if not, skip
@@ -3389,7 +3346,7 @@ LoadCollisionIndexes:
 		lea	(v_colladdr2).w,a2
 
 Col_Load:
-		move.w	#bytesToWcnt(v_colladdr1_end-v_colladdr1),d1
+		move.w	#(v_colladdr1_end-v_colladdr1)/2-1,d1
 		moveq	#0,d2
 
 .loop:
@@ -3544,21 +3501,21 @@ SpecialStage:
 		moveq	#plcid_SpecialStage,d0
 		bsr.w	QuickPLC
 	if FixBugs
-		clearRAM v_objspace,v_objend
+		clearRAM	v_objspace,v_objend
 	else
 		; This does not clear the object space, resulting in Sonic and Tails on the title screen to remain!
 		; Instead, this clears the collision addresses.
 		lea	(v_objspace_end).w,a1
 		moveq	#0,d0
-		move.w	#bytesToLcnt(v_objend-v_objspace),d1
+		move.w	#(v_objend-v_objspace)/4-1,d1
 
 .loop:
 		move.l	d0,(a1)+
 		dbf	d1,.loop
 	endif
-		clearRAM v_levelvariables,v_levelvariables_end
-		clearRAM v_timingvariables,v_timingvariables_end-$80
-		clearRAM v_ngfx_buffer,v_ngfx_buffer_end
+		clearRAM	v_levelvariables,v_levelvariables_end
+		clearRAM	v_timingvariables,v_timingvariables_end-$80
+		clearRAM	v_ngfx_buffer,v_ngfx_buffer_end
 		clr.b	(f_wtr_state).w
 		clr.w	(Level_Inactive_flag).w
 		moveq	#palid_Special,d0
@@ -3704,7 +3661,7 @@ S1_SSBGLoad:
 		; Bug: The mappings for the birds and fish are not loaded here!
 		; Unfortunantely, they don't exist in ROM either...
 ;		lea	(Eni_SSBg1).l,a0 ; load mappings for the birds and fish
-		move.w	#make_art_tile(ArtTile_SS_Background_Fish,2,0),d0
+		move.w	#ArtTile_SS_Background_Fish|palette_line_2,d0
 		bsr.w	EniDec
 		locVRAM	ArtTile_SS_Plane_1*tile_size+plane_size_64x32,d3
 		lea	(v_ssbuffer1+$80).l,a2
@@ -3755,7 +3712,7 @@ loc_5360:
 		; Bug: The mappings for the clouds are not loaded here!
 		; Unfortunantely, they don't exist in ROM either...
 ;		lea	(Eni_SSBg2).l,a0 ; load mappings for the clouds
-		move.w	#make_art_tile(ArtTile_SS_Background_Clouds,2,0),d0
+		move.w	#ArtTile_SS_Background_Clouds|palette_line_2,d0
 		bsr.w	EniDec
 		copyTilemap	v_ssbuffer1,ArtTile_SS_Plane_5*tile_size,64,32
 		copyTilemap	v_ssbuffer1,ArtTile_SS_Plane_5*tile_size+plane_size_64x32,64,64
@@ -4373,14 +4330,14 @@ MainLevelLoadBlock:
 
 .DecompressBlocks:
 		lea	(v_16x16).w,a1
-		move.w	#make_art_tile(ArtTile_Level,0,0),d0
+		move.w	#ArtTile_Level,d0
 		bsr.w	EniDec
 		bra.s	.SecondaryBlocks
 ; ---------------------------------------------------------------------------
 
 .PrimaryBlocks:
 		lea	(v_16x16).w,a1
-		move.w	#bytesToWcnt(v_16x16_end-v_16x16),d2
+		move.w	#(v_16x16_end-v_16x16)/2-1,d2
 
 .PrimaryBlocks_Loop:
 		move.w	(a0)+,d0
@@ -4403,10 +4360,10 @@ MainLevelLoadBlock:
 		lea	(v_16x16+(4*2)*$130).w,a1	; $980
 		lea	(Map16_HTZ).l,a0
 	if FixBugs
-		move.w	#bytesToWcnt(Map16_HTZ_End-Map16_HTZ),d2
+		move.w	#(Map16_HTZ_End-Map16_HTZ)/2-1,d2
 	else
 		; There is a slight bug here in which 50 bytes are copied from the start of Nem_HTZ.
-		move.w	#bytesToWcnt(Map16_HTZ_End+$50-Map16_HTZ),d2
+		move.w	#(Map16_HTZ_End+$50-Map16_HTZ)/2-1,d2
 	endif
 
 .SecondaryBlocks_Loop:
@@ -4465,7 +4422,7 @@ MainLevelLoadBlock:
 
 .Chunks:
 		lea	(v_128x128).l,a1
-		move.w	#bytesToWcnt(v_128x128_end-v_128x128),d0
+		move.w	#(v_128x128_end-v_128x128)/2-1,d0
 
 .CopyChunksToRAM_Loop:
 		move.w	(a0)+,(a1)+
@@ -4509,7 +4466,7 @@ MainLevelLoadBlock:
 
 LevelLayoutLoad:
 		lea	(v_lvllayout).w,a3
-		move.w	#bytesToLcnt(v_lvllayout_end-v_lvllayout),d1
+		move.w	#(v_lvllayout_end-v_lvllayout)/4-1,d1
 		moveq	#0,d0
 
 loc_738E:
@@ -4636,12 +4593,12 @@ loc_747A:
 		dbf	d1,loc_747A
 		lea	(RAM_debug_start).l,a1
 		lea	(v_ram_start&$FFFFFF).l,a2
-		move.w	#bytesToWcnt($80),d1
+		move.w	#($80)/2-1,d1
 
 loc_7496:
 		move.w	#0,(a2)+
 		dbf	d1,loc_7496
-		move.w	#bytesToWcnt($7F80),d1
+		move.w	#($7F80)/2-1,d1
 
 loc_74A2:
 		move.w	(a1)+,(a2)+
@@ -4650,14 +4607,14 @@ loc_74A2:
 ; ---------------------------------------------------------------------------
 		lea	(RAM_debug_start).l,a1
 		lea	(v_ram_start).l,a3
-		moveq	#bytesToLcnt($80),d0
+		moveq	#($80)/4-1,d0
 
 loc_74B8:
 		move.l	(a1)+,(a3)+
 		dbf	d0,loc_74B8
 		moveq	#0,d7
 		lea	(RAM_debug_start).l,a1
-		move.w	#bytesToWcnt($200),d5
+		move.w	#($200)/2-1,d5
 
 loc_74CA:
 		lea	(v_ram_start).l,a3
@@ -4665,7 +4622,7 @@ loc_74CA:
 
 loc_74D2:
 		movem.l	a1-a3,-(sp)
-		move.w	#bytesToWcnt($80),d0
+		move.w	#($80)/2-1,d0
 
 loc_74DA:
 		cmpm.w	(a1)+,(a3)+
@@ -4681,7 +4638,7 @@ loc_74F0:
 		movem.l	(sp)+,a1-a3
 		adda.w	#$80,a3
 		dbf	d6,loc_74D2
-		moveq	#bytesToLcnt($80),d0
+		moveq	#($80)/4-1,d0
 
 loc_74FE:
 		move.l	(a1)+,(a3)+
@@ -4696,7 +4653,7 @@ loc_750A:
 
 
 sub_750C:
-		moveq	#bytesToXcnt($100,32),d0
+		moveq	#($100)/$20-1,d0
 
 loc_750E:
 		move.l	(a3)+,(a1)+
@@ -5925,12 +5882,10 @@ Map_Obj3C:	include	"mappings/sprite/S1/Smashable Walls.asm"
 ; This runs the code of all the objects that are in Object_RAM
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; ObjectsLoad:
 ExecuteObjects:
 		lea	(v_objspace).w,a0
-		moveq	#bytesToXcnt(v_objend-v_objspace,object_size),d7	; run the first $80 objects out of levels
+		moveq	#(v_objend-v_objspace)/object_size-1,d7	; run the first $80 objects out of levels
 		moveq	#0,d0
 		cmpi.b	#6,(v_player+obRoutine).w	; is Sonic dead?
 		bhs.s	ExecuteObjectsWhenPlayerIsDead	; if yes, branch
@@ -5938,8 +5893,6 @@ ExecuteObjects:
 ; ---------------------------------------------------------------------------
 ; This is THE place where each individual object's code gets called from
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; sub_CB44:
 RunObject:
@@ -5960,9 +5913,9 @@ loc_CB54:
 ; this skips certain objects to make enemies and things pause when Sonic dies
 ; loc_CB5E:
 ExecuteObjectsWhenPlayerIsDead:
-		moveq	#bytesToXcnt(v_lvlobjspace-v_objspace,object_size),d7
+		moveq	#(v_lvlobjspace-v_objspace)/object_size-1,d7
 		bsr.s	RunObject
-		moveq	#bytesToXcnt(v_lvlobjend-v_lvlobjspace,object_size),d7
+		moveq	#(v_lvlobjend-v_lvlobjspace)/object_size-1,d7
 
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
@@ -6153,8 +6106,6 @@ NullObject:
 ; and also applies gravity to its speed
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ObjectMoveAndFall:
 ObjectFall:
 		move.l	obX(a0),d2			; load x position
@@ -6179,8 +6130,6 @@ ObjectFall:
 ; but does not apply gravity to it
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ObjectMove:
 SpeedToPos:
 		move.l	obX(a0),d2			; load x position
@@ -6202,9 +6151,6 @@ SpeedToPos:
 ; Subroutine to display a sprite/object, when a0 is the object RAM
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-
 DisplaySprite:
 		lea	(v_spritequeue).w,a1
 		move.w	obPriority(a0),d0
@@ -6224,8 +6170,6 @@ locret_CE20:
 ; ---------------------------------------------------------------------------
 ; Subroutine to display a sprite/object, when a1 is the object RAM
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; DisplayA1Sprite:
 DisplaySprite2:
@@ -6248,8 +6192,6 @@ locret_CE3E:
 ; Subroutine to display a sprite/object, when a0 is the object RAM
 ; and d0 is already (priority/2)&$380
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; DisplaySprite_Param:
 DisplaySprite3:
@@ -6363,15 +6305,12 @@ MarkObjGone_P2:
 ; Subroutine to delete an object
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-
 DeleteObject:
 		movea.l	a0,a1
 ; sub_CF3C:
 DeleteChild:
 		moveq	#0,d1
-		moveq	#bytesToLcnt(object_size),d0	; we want to clear up to the next object
+		moveq	#(object_size)/4-1,d0	; we want to clear up to the next object
 		; delete the object by setting all of its bytes to 0
 DelObj_Loop:
 		move.l	d1,(a1)+
@@ -6382,9 +6321,6 @@ DelObj_Loop:
 ; ---------------------------------------------------------------------------
 ; Subroutine to animate a sprite using an animation script
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 AnimateSprite:
 		moveq	#0,d0
@@ -7647,8 +7583,6 @@ loc_D98C:
 ; Subroutine to handle ring collision
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; sub_D998:
 Touch_Rings:
 		movea.w	(Ring_start_addr).w,a1
@@ -7776,7 +7710,7 @@ loc_DA84:
 		addq.b	#1,d5
 		move.b	d5,(a2)+
 		move.w	(a1)+,d0
-		addi.w	#make_art_tile(ArtTile_Ring,1,0),d0
+		addi.w	#ArtTile_Ring|palette_line_1,d0
 		move.w	d0,(a2)+
 		addq.w	#2,a1
 		move.w	(a1)+,d0
@@ -7850,7 +7784,7 @@ loc_DB18:
 		move.b	d5,(a2)+
 		addq.w	#2,a1
 		move.w	(a1)+,d0
-		addi.w	#make_art_tile_2p(ArtTile_Ring,1,0),d0
+		addi.w	#(ArtTile_Ring/2)|palette_line_1,d0
 		move.w	d0,(a2)+
 		move.w	(a1)+,d0
 		add.w	d3,d0
@@ -7873,8 +7807,6 @@ byte_DB4C:	dc.b   0,  0,  1,  1
 ; ---------------------------------------------------------------------------
 ; Subroutine to perform initial rings manager setup
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; RingsManager2:
 RingsManager_Setup:
@@ -8020,11 +7952,11 @@ ObjectsManager_Init:
 		lea	(v_objstate).w,a2
 		move.w	#$101,(a2)+
 	if FixBugs
-		move.w	#bytesToLcnt(v_objstate_end-v_objstate-2),d0
+		move.w	#(v_objstate_end-v_objstate-2)/4-1,d0
 	else
 		; This clears longwords, but the loop counter is measured in words!
 		; This causes $17C bytes to be cleared instead of $BE.
-		move.w	#bytesToWcnt(v_objstate_end-v_objstate-2),d0
+		move.w	#(v_objstate_end-v_objstate-2)/2-1,d0
 	endif
 
 loc_DC9C:
@@ -8693,12 +8625,10 @@ locret_E180:
 ; Find an empty object array
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; loc_E182: SingleObjectLoad:
 FindFreeObj:
 		lea	(v_lvlobjspace).w,a1		; a1=object
-		move.w	#bytesToXcnt(v_lvlobjend-v_lvlobjspace,object_size),d0	; search to end of table
+		move.w	#(v_lvlobjend-v_lvlobjspace)/object_size-1,d0	; search to end of table
 
 loc_E18A:
 		tst.b	obID(a1)			; is object RAM slot empty?
@@ -8715,8 +8645,6 @@ locret_E196:
 ; Single object loading subroutine
 ; Find an empty object array AFTER the current one in the table
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; loc_E198: S1SingleObjectLoad2:
 FindNextFreeObj:
@@ -8742,8 +8670,6 @@ locret_E1B2:
 ; Single object loading subroutine
 ; Find an empty object at or within < 12 slots after a3
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; sub_E1B4:
 FindFreeObj3:
@@ -9011,9 +8937,6 @@ Map_obj40:	include	"mappings/sprite/S1/Moto Bug.asm"
 ; a0 = the object to check collision with
 ; a1 = sonic or tails (set inside these subroutines)
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 SolidObject:
 		lea	(v_player).w,a1			; a1=character
@@ -9405,8 +9328,6 @@ loc_F70A:
 ; ---------------------------------------------------------------------------
 ; Subroutine to change Sonic's position with a platform
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; sub_F70E:
 MvSonicOnPtfm:
@@ -9950,8 +9871,6 @@ Map_obj08:	include	"mappings/sprite/Water Splash.asm"
 ; write data to itself, not standard carts).
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; FloorLog_Unk: ConvertCollisionArray:
 ApplySonic1Collision:
 		rts
@@ -9967,14 +9886,14 @@ ApplySonic1Collision:
 
 loc_13038:
 		lea	(CollArray1).l,a2
-		move.w	#bytesToWcnt(CollArray1_End-CollArray1),d1
+		move.w	#(CollArray1_End-CollArray1)/2-1,d1
 
 loc_13042:
 		move.w	(a1)+,(a2)+
 		dbf	d1,loc_13042
 
 		lea	(CollArray2).l,a2
-		move.w	#bytesToWcnt(CollArray2_End-CollArray2),d1
+		move.w	#(CollArray2_End-CollArray2)/2-1,d1
 
 loc_13052:
 		move.w	(a1)+,(a2)+
@@ -9991,7 +9910,7 @@ loc_13052:
 
 loc_1306A:
 		lea	(AngleMap).l,a2
-		move.w	#bytesToWcnt(AngleMap_End-AngleMap),d1
+		move.w	#(AngleMap_End-AngleMap)/2-1,d1
 
 loc_13074:
 		move.w	(a1)+,(a2)+
@@ -11445,10 +11364,10 @@ loc_1A0E8:
 		move.w	(a1)+,(v_player+obY).w
 		movea.l	S1SS_LayoutIndex(pc,d0.w),a0
 		lea	(v_ssbuffer2).l,a1
-		move.w	#make_art_tile(ArtTile_SS_Background_Clouds,0,0),d0
+		move.w	#ArtTile_SS_Background_Clouds,d0
 		jsr	(EniDec).l
 		lea	(v_ssbuffer1).l,a1
-		move.w	#bytesToLcnt(v_ssbuffer2-v_ssbuffer1),d0
+		move.w	#(v_ssbuffer2-v_ssbuffer1)/4-1,d0
 
 loc_1A114:
 		clr.l	(a1)+
@@ -11456,7 +11375,7 @@ loc_1A114:
 
 		lea	(v_ssblockbuffer).l,a1
 		lea	(v_ssbuffer2).l,a0
-		moveq	#bytesToXcnt(v_ssblockbuffer_end-v_ssblockbuffer,$80),d1
+		moveq	#(v_ssblockbuffer_end-v_ssblockbuffer)/$80-1,d1
 
 loc_1A128:
 		moveq	#$40-1,d2
@@ -11470,7 +11389,7 @@ loc_1A12A:
 
 		lea	(v_ssblocktypes+8).l,a1
 		lea	(S1SS_MapIndex).l,a0
-		moveq	#bytesToXcnt(S1SS_MapIndex_End-S1SS_MapIndex,6),d1
+		moveq	#(S1SS_MapIndex_End-S1SS_MapIndex)/6-1,d1
 
 loc_1A146:
 		move.l	(a0)+,(a1)+
@@ -11480,7 +11399,7 @@ loc_1A146:
 		dbf	d1,loc_1A146
 
 		lea	(v_ssitembuffer).l,a1
-		move.w	#bytesToLcnt(v_ssitembuffer_end-v_ssitembuffer),d1
+		move.w	#(v_ssitembuffer_end-v_ssitembuffer)/4-1,d1
 
 loc_1A162:
 		clr.l	(a1)+
@@ -11563,36 +11482,36 @@ AniArt_Load:
 ; ---------------------------------------------------------------------------
 DynArtCue_Index:
 		dc.w Dynamic_NullGHZ-DynArtCue_Index	; GHZ
-		dc.w AnimCue_EHZ-DynArtCue_Index		; GHZ
-		dc.w Dynamic_Null-DynArtCue_Index		; LZ
+		dc.w AnimCue_EHZ-DynArtCue_Index	; GHZ
+		dc.w Dynamic_Null-DynArtCue_Index	; LZ
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; LZ
-		dc.w Dynamic_Null-DynArtCue_Index		; CPZ
+		dc.w Dynamic_Null-DynArtCue_Index	; CPZ
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; CPZ
-		dc.w Dynamic_Normal-DynArtCue_Index		; EHZ
-		dc.w AnimCue_EHZ-DynArtCue_Index		; EHZ
-		dc.w Dynamic_Normal-DynArtCue_Index		; HPZ
-		dc.w AnimCue_HPZ-DynArtCue_Index		; HPZ
-		dc.w Dynamic_Normal-DynArtCue_Index		; HTZ
-		dc.w AnimCue_EHZ-DynArtCue_Index		; HTZ
-		dc.w Dynamic_Null-DynArtCue_Index		; 06
+		dc.w Dynamic_Normal-DynArtCue_Index	; EHZ
+		dc.w AnimCue_EHZ-DynArtCue_Index	; EHZ
+		dc.w Dynamic_Normal-DynArtCue_Index	; HPZ
+		dc.w AnimCue_HPZ-DynArtCue_Index	; HPZ
+		dc.w Dynamic_Normal-DynArtCue_Index	; HTZ
+		dc.w AnimCue_EHZ-DynArtCue_Index	; HTZ
+		dc.w Dynamic_Null-DynArtCue_Index	; 06
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; 06
-		dc.w Dynamic_Null-DynArtCue_Index		; 07
+		dc.w Dynamic_Null-DynArtCue_Index	; 07
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; 07
-		dc.w Dynamic_Normal-DynArtCue_Index		; 08
-		dc.w AnimCue_HPZ-DynArtCue_Index		; 08
-		dc.w Dynamic_Null-DynArtCue_Index		; 09
+		dc.w Dynamic_Normal-DynArtCue_Index	; 08
+		dc.w AnimCue_HPZ-DynArtCue_Index	; 08
+		dc.w Dynamic_Null-DynArtCue_Index	; 09
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; 09
-		dc.w Dynamic_Null-DynArtCue_Index		; 0A
+		dc.w Dynamic_Null-DynArtCue_Index	; 0A
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; 0A
-		dc.w Dynamic_Null-DynArtCue_Index		; 0B
+		dc.w Dynamic_Null-DynArtCue_Index	; 0B
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; 0B
-		dc.w Dynamic_Null-DynArtCue_Index		; 0C
+		dc.w Dynamic_Null-DynArtCue_Index	; 0C
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; 0C
-		dc.w Dynamic_Null-DynArtCue_Index		; 0D
+		dc.w Dynamic_Null-DynArtCue_Index	; 0D
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; 0D
-		dc.w Dynamic_Null-DynArtCue_Index		; 0E
+		dc.w Dynamic_Null-DynArtCue_Index	; 0E
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; 0E
-		dc.w Dynamic_Null-DynArtCue_Index		; 0F
+		dc.w Dynamic_Null-DynArtCue_Index	; 0F
 		dc.w AnimCue_CPZ_Boss-DynArtCue_Index	; 0F
 ; ===========================================================================
 
@@ -11817,9 +11736,6 @@ AnimCue_CPZ_Boss:	zoneanimstart
 ; $FFFF0000/$FFFF0800 (to make it more visible)
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-
 ; sub_1AC1E: ShiftCPZBackground:
 		cmpi.b	#id_CPZ,(Current_Zone).w	; is this Chemical Plant Zone?
 		beq.s	loc_1AC28			; if yes, branch
@@ -11895,8 +11811,6 @@ loc_1AC5C:
 ; Subroutine to load animated blocks
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; LoadMap16Delta:
 LoadAnimatedBlocks:
 		moveq	#0,d0
@@ -11969,7 +11883,7 @@ begin_animpat macro {INTLABEL}
 __LABEL__ label *
 __LABEL___Len := __LABEL___End - __LABEL___Blocks
 	dc.w Block_Table_End-Block_Table - __LABEL___Len
-	dc.w bytesToWcnt(__LABEL___Len)
+	dc.w (__LABEL___Len)/2-1
 __LABEL___Blocks:
     endm
 
@@ -12025,7 +11939,7 @@ APM_None_End:
 
 APM_Unk:
 		dc.w (Block_Table_End-Block_Table)-$B80 ; Bug: This should be (Block_Table_End-Block_Table)-$138
-		dc.w bytesToWcnt($138)
+		dc.w ($138)/2-1
 		dc.w make_block_tile($3A0+$1,0,0,2,0),make_block_tile($3A0+$2,0,0,2,0)
 		dc.w make_block_tile($3A0+$3,0,0,2,0),make_block_tile($3A0+$4,0,0,2,0)
 
@@ -12264,9 +12178,6 @@ Map_obj21:	include	"mappings/sprite/HUD.asm"
 ; Subroutine to add points to the score counter
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-
 AddPoints:
 		move.b	#1,(f_scorecount).w
 		lea	(v_score).w,a3
@@ -12359,17 +12270,17 @@ ColS_HPZ:	binclude	"collision/HPZ secondary 16x16 collision index.bin"
 ; ---------------------------------------------------------------------------
 ; Special Stage layouts
 ; ---------------------------------------------------------------------------
-S1SS_1:	binclude	"sslayout/1.eni"
+S1SS_1:		binclude	"sslayout/1.eni"
 		even
-S1SS_2:	binclude	"sslayout/2.eni"
+S1SS_2:		binclude	"sslayout/2.eni"
 		even
-S1SS_3:	binclude	"sslayout/3.eni"
+S1SS_3:		binclude	"sslayout/3.eni"
 		even
-S1SS_4:	binclude	"sslayout/4.eni"
+S1SS_4:		binclude	"sslayout/4.eni"
 		even
-S1SS_5:	binclude	"sslayout/5 (REV01).eni"
+S1SS_5:		binclude	"sslayout/5 (REV01).eni"
 		even
-S1SS_6:	binclude	"sslayout/6 (REV01).eni"
+S1SS_6:		binclude	"sslayout/6 (REV01).eni"
 		even
 
 ; ---------------------------------------------------------------------------
@@ -13778,17 +13689,17 @@ S1SS_Load_PB:
 		move.w	(a1)+,(v_player+obY).w
 		movea.l	S1SS_LayoutIndex_PB(pc,d0.w),a0
 		lea	(v_ssbuffer2).l,a1
-		move.w	#make_art_tile(ArtTile_SS_Background_Clouds,0,0),d0
+		move.w	#ArtTile_SS_Background_Clouds,d0
 		jsr	($170E).l	;	EniDec
 		lea	(v_ssbuffer1).l,a1
-		move.w	#bytesToLcnt(v_ssbuffer2-v_ssbuffer1),d0
+		move.w	#(v_ssbuffer2-v_ssbuffer1)/4-1,d0
 
 .loc_1A114:
 		clr.l	(a1)+
 		dbf	d0,.loc_1A114
 		lea	(v_ssblockbuffer).l,a1
 		lea	(v_ssbuffer2).l,a0
-		moveq	#bytesToXcnt(v_ssblockbuffer_end-v_ssblockbuffer,$80),d1
+		moveq	#(v_ssblockbuffer_end-v_ssblockbuffer)/$80-1,d1
 
 .loc_1A128:
 		moveq	#$40-1,d2
@@ -13800,7 +13711,7 @@ S1SS_Load_PB:
 		dbf	d1,.loc_1A128
 		lea	(v_ssblocktypes+8).l,a1
 		lea	(S1SS_MapIndex_PB).l,a0
-		moveq	#bytesToXcnt(S1SS_MapIndex_PB_End-S1SS_MapIndex_PB,6),d1
+		moveq	#(S1SS_MapIndex_PB_End-S1SS_MapIndex_PB)/6-1,d1
 
 .loc_1A146:
 		move.l	(a0)+,(a1)+
@@ -13809,7 +13720,7 @@ S1SS_Load_PB:
 		move.w	(a0)+,(a1)+
 		dbf	d1,.loc_1A146
 		lea	(v_ssitembuffer).l,a1
-		move.w	#bytesToLcnt(v_ssitembuffer_end-v_ssitembuffer),d1
+		move.w	#(v_ssitembuffer_end-v_ssitembuffer)/4-1,d1
 
 .loc_1A162:
 		clr.l	(a1)+
@@ -13861,8 +13772,6 @@ Map_SS_Down_PB:	include	"mappings/sprite/S1/SS DOWN Block.asm"
 ; Subroutine to animate stage art
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; DynamicArtCues:
 AniArt_Load_PB:
 		bsr.w	ShiftCPZBackground_PB
@@ -13893,19 +13802,19 @@ DynArtCue_Index_PB:
 		dc.w AnimCue_EHZ_PB-DynArtCue_Index_PB		; GHZ
 		dc.w Dynamic_Null_PB-DynArtCue_Index_PB		; LZ
 		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; LZ
-		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB		; CPZ
+		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB	; CPZ
 		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; CPZ
-		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB		; EHZ
+		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB	; EHZ
 		dc.w AnimCue_EHZ_PB-DynArtCue_Index_PB		; EHZ
-		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB		; HPZ
+		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB	; HPZ
 		dc.w AnimCue_HPZ_PB-DynArtCue_Index_PB		; HPZ
 		dc.w Dynamic_Null_PB-DynArtCue_Index_PB		; HTZ
-		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB		; HTZ
+		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; HTZ
 		dc.w Dynamic_Null_PB-DynArtCue_Index_PB		; 06
 		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; 06
 		dc.w Dynamic_Null_PB-DynArtCue_Index_PB		; 07
 		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; 07
-		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB		; 08
+		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB	; 08
 		dc.w AnimCue_HPZ_PB-DynArtCue_Index_PB		; 08
 		dc.w Dynamic_Null_PB-DynArtCue_Index_PB		; 09
 		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; 09
@@ -13915,7 +13824,7 @@ DynArtCue_Index_PB:
 		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; 0B
 		dc.w Dynamic_Null_PB-DynArtCue_Index_PB		; 0C
 		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; 0C
-		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB		; 0D
+		dc.w Dynamic_Normal_PB-DynArtCue_Index_PB	; 0D
 		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; 0D
 		dc.w Dynamic_Null_PB-DynArtCue_Index_PB		; 0E
 		dc.w AnimCue_CPZ_Boss_PB-DynArtCue_Index_PB	; 0E
@@ -14144,9 +14053,6 @@ AnimCue_CPZ_Boss_PB:	zoneanimstart
 ; $FFFF0000/$FFFF0800 (to make it more visible)
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-
 ; sub_1AC1E:
 ShiftCPZBackground_PB:
 		cmpi.b	#id_CPZ,(Current_Zone).w	; is this Chemical Plant Zone?
@@ -14222,8 +14128,6 @@ ShiftCPZBackground_PB:
 ; ---------------------------------------------------------------------------
 ; Subroutine to load animated blocks
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; LoadMap16Delta:
 LoadAnimatedBlocks_PB:
@@ -14311,7 +14215,7 @@ APM_None_PB_End:
 
 APM_Unk_PB:
 		dc.w (Block_Table_End-Block_Table)-$B80 ; Bug: This should be (Block_Table_End-Block_Table)-$138
-		dc.w bytesToWcnt($138)
+		dc.w ($138)/2-1
 		dc.w make_block_tile($3A0+$1,0,0,2,0),make_block_tile($3A0+$2,0,0,2,0)
 		dc.w make_block_tile($3A0+$3,0,0,2,0),make_block_tile($3A0+$4,0,0,2,0)
 
@@ -14432,7 +14336,7 @@ APM_Unk_PB_End:
 
 APM_CPZ_PB:
 		dc.w (Block_Table_End-Block_Table)-$F8
-		dc.w bytesToWcnt($E0)
+		dc.w ($E0)/2-1
 		dc.w make_block_tile(ArtTile_CPZ_Metre+$1,0,0,2,0),make_block_tile(ArtTile_CPZ_Buildings+$2,0,0,2,0)
 		dc.w make_block_tile(ArtTile_CPZ_Buildings+$3,0,0,2,0),make_block_tile(ArtTile_CPZ_Buildings+$2,0,0,2,0)
 		dc.w make_block_tile(ArtTile_CPZ_Buildings+$4,0,0,2,0),make_block_tile(ArtTile_CPZ_Buildings+$5,0,0,2,0)
@@ -14620,9 +14524,6 @@ Map_Obj21_PB:	include	"mappings/sprite/HUD.asm"
 ; ---------------------------------------------------------------------------
 ; Subroutine to add points to the score counter
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 AddPoints_PB:
 		move.b	#1,(f_scorecount).w

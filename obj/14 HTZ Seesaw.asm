@@ -25,7 +25,7 @@ Obj14_Index:	dc.w loc_14CD2-Obj14_Index
 loc_14CD2:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_obj14,obMap(a0)
-		move.w	#make_art_tile(ArtTile_HTZ_Seesaw,0,0),obGfx(a0)
+		move.w	#ArtTile_HTZ_Seesaw,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#4,obPriority(a0)
@@ -172,7 +172,7 @@ locret_14E3A:
 loc_14E3C:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_obj14b,obMap(a0)
-		move.w	#make_art_tile(ArtTile_HTZ_Seesaw,0,0),obGfx(a0)
+		move.w	#ArtTile_HTZ_Seesaw,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#4,obPriority(a0)

@@ -19,7 +19,7 @@ Obj50_PB_Index:	dc.w Obj50_PB_Init-Obj50_PB_Index
 Obj50_PB_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj50_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Aquis,1,0),obGfx(a0)
+		move.w	#ArtTile_Aquis|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)
@@ -46,7 +46,7 @@ Obj50_PB_Init:
 		addi.w	#$A,obX(a1)
 		addi.w	#-6,obY(a1)
 		move.l	#Map_Obj50_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 		ori.b	#4,obRender(a1)
 		move.b	#3,obPriority(a1)
 		move.b	obStatus(a0),obStatus(a1)
@@ -137,7 +137,7 @@ Obj50_PB_SubIndex:	dc.w .loc_16046-Obj50_PB_SubIndex
 		move.w	obX(a0),obX(a1)
 		move.w	obY(a0),obY(a1)
 		move.l	#Map_Obj50_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 		ori.b	#4,obRender(a1)
 		move.b	#3,obPriority(a1)
 		move.b	#$E5,obColType(a1)
@@ -400,7 +400,7 @@ Obj50_PB_Routine0A:
 		move.w	obX(a0),obX(a1)
 		move.w	obY(a0),obY(a1)
 		move.l	obMap(a0),obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 		ori.b	#4,obRender(a1)
 		move.b	#3,obPriority(a1)
 		move.w	#-$100,obVelY(a1)
@@ -430,7 +430,7 @@ Obj50_PB_Routine0A:
 		_move.b	obID(a0),obID(a1)
 		move.b	#$A,obRoutine(a1)
 		move.l	obMap(a0),obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 
 .loc_1639A:
 		bra.w	$14F5C+$866	;	JmpTo5_DeleteObject

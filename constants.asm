@@ -262,26 +262,46 @@ cAqua:		equ cGreen+cBlue			; colour aqua
 cMagenta:	equ cBlue+cRed				; colour magenta
 cCyan:		equ $880				; colour cyan
 ; ---------------------------------------------------------------------------
+; Bits 3-6 of an object's status after a SolidObject call is a
+; bitfield with the following meaning:
+p1_standing_bit   = 3
+p2_standing_bit   = p1_standing_bit + 1
+
+p1_standing       = 1<<p1_standing_bit
+p2_standing       = 1<<p2_standing_bit
+
+pushing_bit_delta = 5-3
+p1_pushing_bit    = p1_standing_bit + pushing_bit_delta
+p2_pushing_bit    = p1_pushing_bit + 1
+
+p1_pushing        = 1<<p1_pushing_bit
+p2_pushing        = 1<<p2_pushing_bit
+
+
+standing_mask     = p1_standing|p2_standing
+pushing_mask      = p1_pushing|p2_pushing
+
+; ---------------------------------------------------------------------------
 ; Controller Buttons
 
 ; Buttons bit numbers
-bitUp:	EQU	0
-bitDn:	EQU	1
-bitL:	EQU	2
-bitR:	EQU	3
-bitB:	EQU	4
-bitC:	EQU	5
-bitA:	EQU	6
+bitUp:		EQU	0
+bitDn:		EQU	1
+bitL:		EQU	2
+bitR:		EQU	3
+bitB:		EQU	4
+bitC:		EQU	5
+bitA:		EQU	6
 bitStart:	EQU	7
 ; Buttons masks (1 << x == pow(2, x))
-btnUp:	EQU	1<<bitUp		; $01
-btnDn:	EQU	1<<bitDn		; $02
-btnL:	EQU	1<<bitL			; $04
-btnR:	EQU	1<<bitR			; $08
-btnB:	EQU	1<<bitB			; $10
-btnC:	EQU	1<<bitC			; $20
-btnA:	EQU	1<<bitA			; $40
-btnABC:	EQU	btnA+btnB+btnC		; $70
+btnUp:		EQU	1<<bitUp		; $01
+btnDn:		EQU	1<<bitDn		; $02
+btnL:		EQU	1<<bitL			; $04
+btnR:		EQU	1<<bitR			; $08
+btnB:		EQU	1<<bitB			; $10
+btnC:		EQU	1<<bitC			; $20
+btnA:		EQU	1<<bitA			; $40
+btnABC:		EQU	btnA+btnB+btnC		; $70
 btnStart:	EQU	1<<bitStart		; $80
 ; ---------------------------------------------------------------------------
 ; Art tile stuff
@@ -302,175 +322,174 @@ drawing_mask	=	$7FFF
 
 ; Character Frames
 	phase 0
-SonFr_Null:			ds.b 1
-SonFr_Stand:			ds.b 1
-SonFr_Wait1:			ds.b 1
-SonFr_Wait2:			ds.b 1
-SonFr_Wait3:			ds.b 1
-SonFr_Wait4:			ds.b 1
-SonFr_LookUp1:			ds.b 1
-SonFr_LookUp2:			ds.b 1
-SonFr_WallRecoil1:		ds.b 1
-SonFr_WallRecoil2:		ds.b 1
-SonFr_Turning1:			ds.b 1
-SonFr_Turning2:			ds.b 1
-SonFr_Walk1:			ds.b 1
-SonFr_Walk2:			ds.b 1
-SonFr_Walk3:			ds.b 1
-SonFr_Walk4:			ds.b 1
-SonFr_Walk5:			ds.b 1
-SonFr_Walk6:			ds.b 1
-SonFr_Walk7:			ds.b 1
-SonFr_Walk8:			ds.b 1
-SonFr_Walk9:			ds.b 1
-SonFr_Walk10:			ds.b 1
-SonFr_Walk11:			ds.b 1
-SonFr_Walk12:			ds.b 1
-SonFr_Walk45_1:			ds.b 1
-SonFr_Walk45_2:			ds.b 1
-SonFr_Walk45_3:			ds.b 1
-SonFr_Walk45_4:			ds.b 1
-SonFr_Walk45_5:			ds.b 1
-SonFr_Walk45_6:			ds.b 1
-SonFr_Walk45_7:			ds.b 1
-SonFr_Walk45_8:			ds.b 1
-SonFr_Walk45_9:			ds.b 1
-SonFr_Walk45_10:		ds.b 1
-SonFr_Walk45_11:		ds.b 1
-SonFr_Walk45_12:		ds.b 1
-SonFr_Walk90_1:			ds.b 1
-SonFr_Walk90_2:			ds.b 1
-SonFr_Walk90_3:			ds.b 1
-SonFr_Walk90_4:			ds.b 1
-SonFr_Walk90_5:			ds.b 1
-SonFr_Walk90_6:			ds.b 1
-SonFr_Walk90_7:			ds.b 1
-SonFr_Walk90_8:			ds.b 1
-SonFr_Walk90_9:			ds.b 1
-SonFr_Walk90_10:		ds.b 1
-SonFr_Walk90_11:		ds.b 1
-SonFr_Walk90_12:		ds.b 1
-SonFr_Walk135_1:		ds.b 1
-SonFr_Walk135_2:		ds.b 1
-SonFr_Walk135_3:		ds.b 1
-SonFr_Walk135_4:		ds.b 1
-SonFr_Walk135_5:		ds.b 1
-SonFr_Walk135_6:		ds.b 1
-SonFr_Walk135_7:		ds.b 1
-SonFr_Walk135_8:		ds.b 1
-SonFr_Walk135_9:		ds.b 1
-SonFr_Walk135_10:		ds.b 1
-SonFr_Walk135_11:		ds.b 1
-SonFr_Walk135_12:		ds.b 1
-SonFr_Run1:			ds.b 1
-SonFr_Run2:			ds.b 1
-SonFr_Run3:			ds.b 1
-SonFr_Run4:			ds.b 1
-SonFr_Run2_1:			ds.b 1
-SonFr_Run2_2:			ds.b 1
-SonFr_Run2_3:			ds.b 1
-SonFr_Run2_4:			ds.b 1
-SonFr_Run3_1:			ds.b 1
-SonFr_Run3_2:			ds.b 1
-SonFr_Run3_3:			ds.b 1
-SonFr_Run3_4:			ds.b 1
-SonFr_Run45_1:			ds.b 1
-SonFr_Run45_2:			ds.b 1
-SonFr_Run45_3:			ds.b 1
-SonFr_Run45_4:			ds.b 1
-SonFr_Run2_45_1:		ds.b 1
-SonFr_Run2_45_2:		ds.b 1
-SonFr_Run2_45_3:		ds.b 1
-SonFr_Run2_45_4:		ds.b 1
-SonFr_Run3_45_1:		ds.b 1
-SonFr_Run3_45_2:		ds.b 1
-SonFr_Run3_45_3:		ds.b 1
-SonFr_Run3_45_4:		ds.b 1
-SonFr_Run90_1:			ds.b 1
-SonFr_Run90_2:			ds.b 1
-SonFr_Run90_3:			ds.b 1
-SonFr_Run90_4:			ds.b 1
-SonFr_Run2_90_1:		ds.b 1
-SonFr_Run2_90_2:		ds.b 1
-SonFr_Run2_90_3:		ds.b 1
-SonFr_Run2_90_4:		ds.b 1
-SonFr_Run3_90_1:		ds.b 1
-SonFr_Run3_90_2:		ds.b 1
-SonFr_Run3_90_3:		ds.b 1
-SonFr_Run3_90_4:		ds.b 1
-SonFr_Run135_1:			ds.b 1
-SonFr_Run135_2:			ds.b 1
-SonFr_Run135_3:			ds.b 1
-SonFr_Run135_4:			ds.b 1
-SonFr_Run2_135_1:		ds.b 1
-SonFr_Run2_135_2:		ds.b 1
-SonFr_Run2_135_3:		ds.b 1
-SonFr_Run2_135_4:		ds.b 1
-SonFr_Run3_135_1:		ds.b 1
-SonFr_Run3_135_2:		ds.b 1
-SonFr_Run3_135_3:		ds.b 1
-SonFr_Run3_135_4:		ds.b 1
-SonFr_Roll1:			ds.b 1
-SonFr_Roll2:			ds.b 1
-SonFr_Roll3:			ds.b 1
-SonFr_Roll4:			ds.b 1
-SonFr_Roll5:			ds.b 1
-SonFr_Spindash1:		ds.b 1
-SonFr_Spindash2:		ds.b 1
-SonFr_Spindash3:		ds.b 1
-SonFr_Spindash4:		ds.b 1
-SonFr_Spindash5:		ds.b 1
-SonFr_Spindash6:		ds.b 1
-SonFr_Push1:			ds.b 1
-SonFr_Push2:			ds.b 1
-SonFr_Push3:			ds.b 1
-SonFr_Push4:			ds.b 1
-SonFr_Pull1:			ds.b 1
-SonFr_Pull2:			ds.b 1
-SonFr_Pull3:			ds.b 1
-SonFr_Spring:			ds.b 1
-SonFr_Duck1:			ds.b 1
-SonFr_Duck2:			ds.b 1
-SonFr_Skid1:			ds.b 1
-SonFr_Skid2:			ds.b 1
-SonFr_Skid3:			ds.b 1
-SonFr_Skid4:			ds.b 1
-SonFr_Skid5:			ds.b 1
-SonFr_Skid6:			ds.b 1
-SonFr_Skid7:			ds.b 1
-SonFr_Skid8:			ds.b 1
-SonFr_Balance1:			ds.b 1
-SonFr_Balance2:			ds.b 1
-SonFr_Balance3:			ds.b 1
-SonFr_Balance4:			ds.b 1
-SonFr_Hurt:			ds.b 1
-SonFr_WaterSlide:		ds.b 1
-SonFr_Hang1:			ds.b 1
-SonFr_Hang2:			ds.b 1
-SonFr_Float1:			ds.b 1
-SonFr_Float2:			ds.b 1
-SonFr_Float3:			ds.b 1
-SonFr_Float4:			ds.b 1
-SonFr_Float5:			ds.b 1
-SonFr_Float6:			ds.b 1
-SonFr_GetAir:			ds.b 1
-SonFr_Death:			ds.b 1
-SonFr_Drown:			ds.b 1
-SonFr_Burnt:			ds.b 1
-SonFr_Spiral1:			ds.b 1
-SonFr_Spiral2:			ds.b 1
-SonFr_Spiral3:			ds.b 1
-SonFr_Spiral4:			ds.b 1
-SonFr_Spiral5:			ds.b 1
-SonFr_Spiral6:			ds.b 1
-SonFr_Spiral7:			ds.b 1
-SonFr_Spiral8:			ds.b 1
-SonFr_Spiral9:			ds.b 1
-SonFr_Spiral10:			ds.b 1
-SonFr_Spiral11:			ds.b 1
-SonFr_Spiral12:			ds.b 1
+SonFr_Null:		ds.b 1
+SonFr_Stand:		ds.b 1
+SonFr_Wait1:		ds.b 1
+SonFr_Wait2:		ds.b 1
+SonFr_Wait3:		ds.b 1
+SonFr_Wait4:		ds.b 1
+SonFr_LookUp1:		ds.b 1
+SonFr_LookUp2:		ds.b 1
+SonFr_WallRecoil1:	ds.b 1
+SonFr_WallRecoil2:	ds.b 1
+SonFr_Turning1:		ds.b 1
+SonFr_Turning2:		ds.b 1
+SonFr_Walk1:		ds.b 1
+SonFr_Walk2:		ds.b 1
+SonFr_Walk3:		ds.b 1
+SonFr_Walk4:		ds.b 1
+SonFr_Walk5:		ds.b 1
+SonFr_Walk6:		ds.b 1
+SonFr_Walk7:		ds.b 1
+SonFr_Walk8:		ds.b 1
+SonFr_Walk9:		ds.b 1
+SonFr_Walk10:		ds.b 1
+SonFr_Walk11:		ds.b 1
+SonFr_Walk12:		ds.b 1
+SonFr_Walk45_1:		ds.b 1
+SonFr_Walk45_2:		ds.b 1
+SonFr_Walk45_3:		ds.b 1
+SonFr_Walk45_4:		ds.b 1
+SonFr_Walk45_5:		ds.b 1
+SonFr_Walk45_6:		ds.b 1
+SonFr_Walk45_7:		ds.b 1
+SonFr_Walk45_8:		ds.b 1
+SonFr_Walk45_9:		ds.b 1
+SonFr_Walk45_10:	ds.b 1
+SonFr_Walk45_11:	ds.b 1
+SonFr_Walk45_12:	ds.b 1
+SonFr_Walk90_1:		ds.b 1
+SonFr_Walk90_2:		ds.b 1
+SonFr_Walk90_3:		ds.b 1
+SonFr_Walk90_4:		ds.b 1
+SonFr_Walk90_5:		ds.b 1
+SonFr_Walk90_6:		ds.b 1
+SonFr_Walk90_7:		ds.b 1
+SonFr_Walk90_8:		ds.b 1
+SonFr_Walk90_9:		ds.b 1
+SonFr_Walk90_10:	ds.b 1
+SonFr_Walk90_11:	ds.b 1
+SonFr_Walk90_12:	ds.b 1
+SonFr_Walk135_1:	ds.b 1
+SonFr_Walk135_2:	ds.b 1
+SonFr_Walk135_3:	ds.b 1
+SonFr_Walk135_4:	ds.b 1
+SonFr_Walk135_5:	ds.b 1
+SonFr_Walk135_6:	ds.b 1
+SonFr_Walk135_7:	ds.b 1
+SonFr_Walk135_8:	ds.b 1
+SonFr_Walk135_9:	ds.b 1
+SonFr_Walk135_10:	ds.b 1
+SonFr_Walk135_11:	ds.b 1
+SonFr_Walk135_12:	ds.b 1
+SonFr_Run1:		ds.b 1
+SonFr_Run2:		ds.b 1
+SonFr_Run3:		ds.b 1
+SonFr_Run4:		ds.b 1
+SonFr_Run2_1:		ds.b 1
+SonFr_Run2_2:		ds.b 1
+SonFr_Run2_3:		ds.b 1
+SonFr_Run2_4:		ds.b 1
+SonFr_Run3_1:		ds.b 1
+SonFr_Run3_2:		ds.b 1
+SonFr_Run3_3:		ds.b 1
+SonFr_Run3_4:		ds.b 1
+SonFr_Run45_1:		ds.b 1
+SonFr_Run45_2:		ds.b 1
+SonFr_Run45_3:		ds.b 1
+SonFr_Run45_4:		ds.b 1
+SonFr_Run2_45_1:	ds.b 1
+SonFr_Run2_45_2:	ds.b 1
+SonFr_Run2_45_3:	ds.b 1
+SonFr_Run2_45_4:	ds.b 1
+SonFr_Run3_45_1:	ds.b 1
+SonFr_Run3_45_2:	ds.b 1
+SonFr_Run3_45_3:	ds.b 1
+SonFr_Run3_45_4:	ds.b 1
+SonFr_Run90_1:		ds.b 1
+SonFr_Run90_2:		ds.b 1
+SonFr_Run90_3:		ds.b 1
+SonFr_Run90_4:		ds.b 1
+SonFr_Run2_90_1:	ds.b 1
+SonFr_Run2_90_2:	ds.b 1
+SonFr_Run2_90_3:	ds.b 1
+SonFr_Run2_90_4:	ds.b 1
+SonFr_Run3_90_1:	ds.b 1
+SonFr_Run3_90_2:	ds.b 1
+SonFr_Run3_90_3:	ds.b 1
+SonFr_Run3_90_4:	ds.b 1
+SonFr_Run135_1:		ds.b 1
+SonFr_Run135_2:		ds.b 1
+SonFr_Run135_3:		ds.b 1
+SonFr_Run135_4:		ds.b 1
+SonFr_Run2_135_1:	ds.b 1
+SonFr_Run2_135_2:	ds.b 1
+SonFr_Run2_135_3:	ds.b 1
+SonFr_Run2_135_4:	ds.b 1
+SonFr_Run3_135_1:	ds.b 1
+SonFr_Run3_135_2:	ds.b 1
+SonFr_Run3_135_3:	ds.b 1
+SonFr_Run3_135_4:	ds.b 1
+SonFr_Roll1:		ds.b 1
+SonFr_Roll2:		ds.b 1
+SonFr_Roll3:		ds.b 1
+SonFr_Roll4:		ds.b 1
+SonFr_Roll5:		ds.b 1
+SonFr_Spindash1:	ds.b 1
+SonFr_Spindash2:	ds.b 1
+SonFr_Spindash3:	ds.b 1
+SonFr_Spindash4:	ds.b 1
+SonFr_Spindash5:	ds.b 1
+SonFr_Spindash6:	ds.b 1
+SonFr_Push1:		ds.b 1
+SonFr_Push2:		ds.b 1
+SonFr_Push3:		ds.b 1
+SonFr_Push4:		ds.b 1
+SonFr_Pull1:		ds.b 1
+SonFr_Pull2:		ds.b 1
+SonFr_Pull3:		ds.b 1
+SonFr_Spring:		ds.b 1
+SonFr_Duck1:		ds.b 1
+SonFr_Duck2:		ds.b 1
+SonFr_Skid1:		ds.b 1
+SonFr_Skid2:		ds.b 1
+SonFr_Skid3:		ds.b 1
+SonFr_Skid4:		ds.b 1
+SonFr_Skid5:		ds.b 1
+SonFr_Skid6:		ds.b 1
+SonFr_Skid7:		ds.b 1
+SonFr_Skid8:		ds.b 1
+SonFr_Balance1:		ds.b 1
+SonFr_Balance2:		ds.b 1
+SonFr_Balance3:		ds.b 1
+SonFr_Balance4:		ds.b 1
+SonFr_Hurt:		ds.b 1
+SonFr_WaterSlide:	ds.b 1
+SonFr_Hang1:		ds.b 1
+SonFr_Hang2:		ds.b 1
+SonFr_Float1:		ds.b 1
+SonFr_Float2:		ds.b 1
+SonFr_Float3:		ds.b 1
+SonFr_Float4:		ds.b 1
+SonFr_Float5:		ds.b 1
+SonFr_Float6:		ds.b 1
+SonFr_GetAir:		ds.b 1
+SonFr_Death:		ds.b 1
+SonFr_Drown:		ds.b 1
+SonFr_Burnt:		ds.b 1
+SonFr_Spiral1:		ds.b 1
+SonFr_Spiral2:		ds.b 1
+SonFr_Spiral3:		ds.b 1
+SonFr_Spiral4:		ds.b 1
+SonFr_Spiral5:		ds.b 1
+SonFr_Spiral6:		ds.b 1
+SonFr_Spiral7:		ds.b 1
+SonFr_Spiral8:		ds.b 1
+SonFr_Spiral9:		ds.b 1
+SonFr_Spiral10:		ds.b 1
+SonFr_Spiral11:		ds.b 1
+SonFr_Spiral12:		ds.b 1
 	dephase
-	!org 0
 
 ; Animation IDs
 	phase 0
@@ -506,7 +525,6 @@ AniIDSonAni_Blank:		ds.b 1
 AniIDSonAni_Float3:		ds.b 1
 AniIDSonAni_S1Float4:		ds.b 1
 	dephase
-	!org 0
 
 	phase 0
 AniIDTailsAni_Walk:		ds.b 1
@@ -550,17 +568,17 @@ offset :=	Vint_SwitchTbl
 ptrsize :=	1
 idstart :=	0
 
-VintID_Lag =	id(Vint_Lag_ptr)	; 0
-VintID_SEGA =	id(Vint_SEGA_ptr)	; 2
-VintID_Title =	id(Vint_Title_ptr)	; 4
+VintID_Lag =		id(Vint_Lag_ptr)	; 0
+VintID_SEGA =		id(Vint_SEGA_ptr)	; 2
+VintID_Title =		id(Vint_Title_ptr)	; 4
 VintID_Unused6 =	id(Vint_Unused6_ptr)	; 6
-VintID_Level =	id(Vint_Level_ptr)	; 8
-VintID_S1SS =	id(Vint_S1SS_ptr)	; $A
+VintID_Level =		id(Vint_Level_ptr)	; 8
+VintID_S1SS =		id(Vint_S1SS_ptr)	; $A
 VintID_TitleCard =	id(Vint_TitleCard_ptr)	; $C
 VintID_UnusedE =	id(Vint_UnusedE_ptr)	; $E
-VintID_Pause =	id(Vint_Pause_ptr)	; $10
-VintID_Fade =	id(Vint_Fade_ptr)	; $12
-VintID_PCM =	id(Vint_PCM_ptr)	; $14
+VintID_Pause =		id(Vint_Pause_ptr)	; $10
+VintID_Fade =		id(Vint_Fade_ptr)	; $12
+VintID_PCM =		id(Vint_PCM_ptr)	; $14
 VintID_SSResults =	id(Vint_SSResults_ptr)	; $16
 VintID_TitleCard2 =	id(Vint_TitleCard2_ptr)	; $18
 

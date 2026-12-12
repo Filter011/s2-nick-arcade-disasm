@@ -37,7 +37,7 @@ BGHZ_LoadBoss:
 		move.w	obX(a0),obX(a1)
 		move.w	obY(a0),obY(a1)
 		move.l	#Map_Eggman,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Eggman,0,0),obGfx(a1)
+		move.w	#ArtTile_Eggman,obGfx(a1)
 		jsrto	JmpTo3_Adjust2PArtPointer2
 		move.b	#4,obRender(a1)
 		move.b	#$20,obActWid(a1)

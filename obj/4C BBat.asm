@@ -16,10 +16,10 @@ Obj4C_Index:	dc.w Obj4C_Init-Obj4C_Index
 Obj4C_Init:
 		move.l	#Map_Obj4C,obMap(a0)
 	if FixBugs
-		move.w	#make_art_tile(ArtTile_BBat,0,0),obGfx(a0)
+		move.w	#ArtTile_BBat,obGfx(a0)
 	else
 		; Bug: This uses the level's palette line which makes the flames look yellow.
-		move.w	#make_art_tile(ArtTile_BBat,1,0),obGfx(a0)
+		move.w	#ArtTile_BBat|palette_line_1,obGfx(a0)
 	endif
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)

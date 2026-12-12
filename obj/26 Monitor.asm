@@ -8,11 +8,11 @@ Obj26:
 		move.w	Obj26_Index(pc,d0.w),d1
 		jmp	Obj26_Index(pc,d1.w)
 ; ---------------------------------------------------------------------------
-Obj26_Index:	dc.w loc_AE70-Obj26_Index
-		dc.w loc_AED6-Obj26_Index
-		dc.w loc_AFDC-Obj26_Index
-		dc.w loc_AFBA-Obj26_Index
-		dc.w loc_AFC4-Obj26_Index
+Obj26_Index:	dc.w	loc_AE70-Obj26_Index
+		dc.w	loc_AED6-Obj26_Index
+		dc.w	loc_AFDC-Obj26_Index
+		dc.w	loc_AFBA-Obj26_Index
+		dc.w	loc_AFC4-Obj26_Index
 ; ---------------------------------------------------------------------------
 
 loc_AE70:
@@ -20,7 +20,7 @@ loc_AE70:
 		move.b	#14,obHeight(a0)
 		move.b	#14,obWidth(a0)
 		move.l	#Map_Obj26,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Monitor,0,0),obGfx(a0)
+		move.w	#ArtTile_Monitor,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#3,obPriority(a0)

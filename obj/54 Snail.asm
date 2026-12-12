@@ -8,16 +8,16 @@ Obj54:
 		move.w	Obj54_Index(pc,d0.w),d1
 		jmp	Obj54_Index(pc,d1.w)
 ; ===========================================================================
-Obj54_Index:	dc.w Obj54_Init-Obj54_Index
-		dc.w Obj54_Move-Obj54_Index
-		dc.w loc_177B4-Obj54_Index
-		dc.w loc_177EC-Obj54_Index
-		dc.w loc_17772-Obj54_Index
+Obj54_Index:	dc.w	Obj54_Init-Obj54_Index
+		dc.w	Obj54_Move-Obj54_Index
+		dc.w	loc_177B4-Obj54_Index
+		dc.w	loc_177EC-Obj54_Index
+		dc.w	loc_17772-Obj54_Index
 ; ===========================================================================
 
 Obj54_Init:
 		move.l	#Map_obj54,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Snail,0,0),obGfx(a0)
+		move.w	#ArtTile_Snail,obGfx(a0)
 		jsrto	JmpTo4_Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
@@ -30,7 +30,7 @@ Obj54_Init:
 		_move.b	#id_Obj54,obID(a1)
 		move.b	#6,obRoutine(a1)
 		move.l	#Map_obj54,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Snail,1,0),obGfx(a1)
+		move.w	#ArtTile_Snail|palette_line_1,obGfx(a1)
 		jsrto	JmpTo2_Adjust2PArtPointer2
 		move.b	#3,obPriority(a1)
 		move.b	#16,obActWid(a1)
@@ -70,7 +70,7 @@ Obj54_Move:
 Obj54_Display:
 		addq.b	#2,obRoutine(a0)
 		move.w	#$14,objoff_30(a0)
-		st	objoff_34(a0)
+		st.b	objoff_34(a0)
 		lea	(Ani_Obj54).l,a1
 		jsrto	JmpTo10_AnimateSprite
 		jmpto	JmpTo2_MarkObjGone_P1
@@ -119,7 +119,7 @@ sub_17714:
 		_move.b	#id_Obj54,obID(a1)
 		move.b	#8,obRoutine(a1)
 		move.l	#Map_obj4B,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Buzzer,0,0),obGfx(a1)
+		move.w	#ArtTile_Buzzer,obGfx(a1)
 		jsrto	JmpTo2_Adjust2PArtPointer2
 		move.b	#4,obPriority(a1)
 		move.b	#16,obActWid(a1)
@@ -177,6 +177,7 @@ loc_177B4:
 		subq.b	#2,obRoutine(a0)
 		sf.b	objoff_34(a0)
 		sf.b	objoff_35(a0)
+
 	if RemoveJmpTos
 JmpTo2_MarkObjGone_P1	; JmpTo
 	endif

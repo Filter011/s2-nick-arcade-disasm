@@ -27,7 +27,7 @@ Obj01_Init:
 		move.b	#19,obHeight(a0)		; this sets Sonic's collision height (2*pixels)
 		move.b	#9,obWidth(a0)
 		move.l	#Map_Sonic,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Sonic,0,0),obGfx(a0)
+		move.w	#ArtTile_Sonic,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#2,obPriority(a0)
 		move.b	#24,obActWid(a0)
@@ -40,7 +40,7 @@ Obj01_Init:
 		move.b	#0,flips_remaining(a0)
 		move.b	#4,flip_speed(a0)
 		move.w	#0,(Sonic_Pos_Record_Index).w
-		move.w	#bytesToWcnt($80),d2
+		move.w	#($100)/4-1,d2
 
 loc_FA88:
 		bsr.w	Sonic_RecordPos

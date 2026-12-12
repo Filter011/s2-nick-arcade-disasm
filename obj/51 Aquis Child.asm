@@ -8,18 +8,18 @@ Obj51:
 		move.w	off_16532(pc,d0.w),d1
 		jmp	off_16532(pc,d1.w)
 ; ---------------------------------------------------------------------------
-off_16532:	dc.w loc_1653E-off_16532
-		dc.w loc_1659C-off_16532
-		dc.w loc_165C0-off_16532
-		dc.w 0
-		dc.w Obj50_Routine08-off_16532
-		dc.w Obj50_Routine0A-off_16532
+off_16532:	dc.w	loc_1653E-off_16532
+		dc.w	loc_1659C-off_16532
+		dc.w	loc_165C0-off_16532
+		dc.w	0
+		dc.w	Obj50_Routine08-off_16532
+		dc.w	Obj50_Routine0A-off_16532
 ; ---------------------------------------------------------------------------
 
 loc_1653E:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj50,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Aquis,1,0),obGfx(a0)
+		move.w	#ArtTile_Aquis|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)
@@ -47,8 +47,8 @@ loc_1659C:
 		jsr	off_165BC(pc,d1.w)
 		jmpto	JmpTo3_MarkObjGone
 ; ---------------------------------------------------------------------------
-off_165BC:	dc.w loc_165D4-off_165BC
-		dc.w loc_165EA-off_165BC
+off_165BC:	dc.w	loc_165D4-off_165BC
+		dc.w	loc_165EA-off_165BC
 ; ---------------------------------------------------------------------------
 
 loc_165C0:
@@ -154,7 +154,7 @@ loc_1669E:
 		move.w	obX(a0),obX(a1)
 		move.w	obY(a0),obY(a1)
 		move.l	#Map_Obj50,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 		ori.b	#4,obRender(a1)
 		move.b	#3,obPriority(a1)
 		move.b	#2,obAnim(a1)

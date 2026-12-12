@@ -5,8 +5,6 @@
 ; by issuing the commands (this subroutine DOES check for overflow)
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; DMA_68KtoVRAM: QueueCopyToVRAM: QueueVDPCommand: Add_To_DMA_Queue:
 QueueDMATransfer:
 	if FixBugs
@@ -84,8 +82,6 @@ QueueDMATransfer_Done:
 ; (by earlier calls to QueueDMATransfer)
 ; Resets the queue when it's done
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 ; CopyToVRAM: IssueVDPCommands: Process_DMA: Process_DMA_Queue:
 ProcessDMAQueue:

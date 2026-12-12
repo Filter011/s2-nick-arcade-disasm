@@ -8,9 +8,9 @@ Obj38:
 		move.w	Obj38_Index(pc,d0.w),d1
 		jmp	Obj38_Index(pc,d1.w)
 ; ===========================================================================
-Obj38_Index:	dc.w Obj38_Init-Obj38_Index
-		dc.w Obj38_Shield-Obj38_Index
-		dc.w Obj38_Stars-Obj38_Index
+Obj38_Index:	dc.w	Obj38_Init-Obj38_Index
+		dc.w	Obj38_Shield-Obj38_Index
+		dc.w	Obj38_Stars-Obj38_Index
 ; ===========================================================================
 
 Obj38_Init:
@@ -21,10 +21,10 @@ Obj38_Init:
 		move.b	#24,obActWid(a0)
 		tst.b	obAnim(a0)			; is this the shield?
 		bne.s	loc_1240C			; if not, branch
-		move.w	#make_art_tile(ArtTile_Shield,0,0),obGfx(a0)
+		move.w	#ArtTile_Shield,obGfx(a0)
 		cmpi.b	#id_EHZ,(Current_Zone).w		; is this Emerald Hill Zone?
 		bne.s	loc_12406			; if not, branch
-		move.w	#make_art_tile(ArtTile_EHZ_Shield,0,0),obGfx(a0)
+		move.w	#ArtTile_EHZ_Shield,obGfx(a0)
 
 loc_12406:
 		bsr.w	Adjust2PArtPointer
@@ -38,7 +38,7 @@ loc_1240C:
 	else
 		move.l	#Map_Sonic,obMap(a0)	; apparently use Sonic's mappings?
 	endif
-		move.w	#make_art_tile(ArtTile_Invincibility,0,0),obGfx(a0)
+		move.w	#ArtTile_Invincibility,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#2,obPriority(a0)
 		rts

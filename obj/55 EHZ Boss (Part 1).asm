@@ -8,16 +8,16 @@ Obj55:
 		move.w	Obj55_Index(pc,d0.w),d1
 		jmp	Obj55_Index(pc,d1.w)
 ; ===========================================================================
-Obj55_Index:	dc.w Obj55_Init-Obj55_Index
-		dc.w loc_18302-Obj55_Index
-		dc.w loc_18340-Obj55_Index
-		dc.w loc_18372-Obj55_Index
-		dc.w loc_18410-Obj55_Index
+Obj55_Index:	dc.w	Obj55_Init-Obj55_Index
+		dc.w	loc_18302-Obj55_Index
+		dc.w	loc_18340-Obj55_Index
+		dc.w	loc_18372-Obj55_Index
+		dc.w	loc_18410-Obj55_Index
 ; ===========================================================================
 ; loc_181E4:
 Obj55_Init:
 		move.l	#Map_Obj55,obMap(a0)
-		move.w	#make_art_tile($400,1,0),obGfx(a0)
+		move.w	#$400|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#32,obActWid(a0)
 		move.b	#3,obPriority(a0)
@@ -38,7 +38,7 @@ loc_18230:
 		move.l	a0,objoff_34(a1)
 		move.l	a1,objoff_34(a0)
 		move.l	#Map_Obj55,obMap(a1)
-		move.w	#make_art_tile($400,0,0),obGfx(a1)
+		move.w	#$400,obGfx(a1)
 		move.b	#4,obRender(a1)
 		move.b	#32,obActWid(a1)
 		move.b	#3,obPriority(a1)
@@ -60,7 +60,7 @@ loc_18294:
 		_move.b	#id_Obj55,obID(a1)
 		move.l	a0,objoff_34(a1)
 		move.l	#Map_Obj55a,obMap(a1)
-		move.w	#make_art_tile(ArtTile_ArtNem_EHZBoss+$10,0,0),obGfx(a1)
+		move.w	#ArtTile_ArtNem_EHZBoss+$10,obGfx(a1)
 		move.b	#1,obTimeFrame(a0)
 		move.b	#4,obRender(a1)
 		move.b	#32,obActWid(a1)
@@ -78,8 +78,8 @@ loc_182E8:
 		movea.l	dword_182FA(pc,d0.w),a1
 		jmp	(a1)
 ; ===========================================================================
-dword_182FA:	dc.l 0
-		dc.l loc_17F54
+dword_182FA:	dc.l	0
+		dc.l	loc_17F54
 ; ===========================================================================
 
 loc_18302:
@@ -97,8 +97,8 @@ loc_18302:
 		or.b	d0,obRender(a0)
 		jmp	(DisplaySprite).l
 ; ===========================================================================
-dword_18338:	dc.l 0
-		dc.l Obj57
+dword_18338:	dc.l	0
+		dc.l	Obj57
 ; ===========================================================================
 
 loc_18340:
@@ -111,7 +111,7 @@ loc_18340:
 		jsr	(AnimateSprite).l
 		jmp	(DisplaySprite).l
 ; ===========================================================================
-byte_1836E:	dc.b   0,$FF,  1,  0
+byte_1836E:	dc.b	0,$FF,1,0
 ; ===========================================================================
 
 loc_18372:
@@ -151,7 +151,7 @@ loc_183C6:
 loc_183D4:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj55b,obMap(a0)
-		move.w	#make_art_tile(ArtTile_ArtNem_EHZBoss+$18,0,0),obGfx(a0)
+		move.w	#ArtTile_ArtNem_EHZBoss+$18,obGfx(a0)
 		move.b	#0,obFrame(a0)
 		move.b	#5,obTimeFrame(a0)
 		movea.l	objoff_34(a0),a1

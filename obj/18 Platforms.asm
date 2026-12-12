@@ -28,7 +28,7 @@ loc_882C:
 		lea	Obj18_Conf(pc,d0.w),a2
 		move.b	(a2)+,obActWid(a0)
 		move.b	(a2)+,obFrame(a0)
-		move.w	#make_art_tile(ArtTile_Level,2,0),obGfx(a0)
+		move.w	#ArtTile_Level|palette_line_2,obGfx(a0)
 		move.l	#Map_Obj18_GHZ,obMap(a0)
 		cmpi.b	#id_EHZ,(Current_Zone).w
 		beq.s	loc_8866
@@ -37,13 +37,13 @@ loc_882C:
 
 loc_8866:
 		move.l	#Map_Obj18_EHZ,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Level,2,0),obGfx(a0)
+		move.w	#ArtTile_Level|palette_line_2,obGfx(a0)
 
 loc_8874:
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#4,obPriority(a0)
-		move.w	obY(a0),$2C(a0)
+		move.w	obY(a0),objoff_2C(a0)
 		move.w	obY(a0),objoff_34(a0)
 		move.w	obX(a0),objoff_32(a0)
 		move.w	#$80,obAngle(a0)

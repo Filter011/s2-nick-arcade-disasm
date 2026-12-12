@@ -27,7 +27,7 @@ loc_1A3DC:
 		move.b	#14,obHeight(a0)
 		move.b	#7,obWidth(a0)
 		move.l	#Map_Sonic,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Sonic,0,0),obGfx(a0)
+		move.w	#ArtTile_Sonic,obGfx(a0)
 		jsrto	JmpTo8_Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#0,obPriority(a0)
@@ -544,10 +544,10 @@ loc_1A894:
 		cmpi.b	#2,objoff_3A(a0)
 		bne.s	loc_1A8BE
 		lea	(v_ssblockbuffer).l,a1
-		moveq	#bytesToXcnt(v_ssblockbuffer_end-v_ssblockbuffer,$80),d1
+		moveq	#(v_ssblockbuffer_end-v_ssblockbuffer)/$80-1,d1
 
 loc_1A8A4:
-		moveq	#bytesToXcnt(v_ssblockbuffer_end-v_ssblockbuffer,$80),d2
+		moveq	#(v_ssblockbuffer_end-v_ssblockbuffer)/$80-1,d2
 
 loc_1A8A6:
 		cmpi.b	#$41,(a1)

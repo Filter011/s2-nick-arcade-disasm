@@ -187,10 +187,10 @@ Debug_ExitDebugMode_PB:
 		moveq	#0,d0
 		move.w	d0,(Debug_placement_mode).w
 		move.l	#Map_Sonic_PB,(v_player+obMap).w
-		move.w	#make_art_tile(ArtTile_Sonic,0,0),(v_player+obGfx).w
+		move.w	#ArtTile_Sonic,(v_player+obGfx).w
 		tst.w	(Two_player_mode).w
 		beq.s	.loc_1BC98
-		move.w	#make_art_tile_2p(ArtTile_Sonic,0,0),(v_player+obGfx).w
+		move.w	#ArtTile_Sonic/2,(v_player+obGfx).w
 
 .loc_1BC98:
 		move.b	d0,(v_player+obAnim).w

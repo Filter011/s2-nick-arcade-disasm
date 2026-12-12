@@ -18,7 +18,7 @@ jaws_timedelay = objoff_32
 Jaws_Main:	; Routine 0
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj2C,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Jaws,1,0),obGfx(a0)
+		move.w	#ArtTile_Jaws|palette_line_1,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)

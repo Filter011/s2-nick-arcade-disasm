@@ -8,18 +8,18 @@ Obj50:
 		move.w	Obj50_Index(pc,d0.w),d1
 		jmp	Obj50_Index(pc,d1.w)
 ; ---------------------------------------------------------------------------
-Obj50_Index:	dc.w Obj50_Init-Obj50_Index
-		dc.w loc_15FDA-Obj50_Index
-		dc.w loc_16006-Obj50_Index
-		dc.w loc_16030-Obj50_Index
-		dc.w Obj50_Routine08-Obj50_Index
-		dc.w Obj50_Routine0A-Obj50_Index
+Obj50_Index:	dc.w	Obj50_Init-Obj50_Index
+		dc.w	loc_15FDA-Obj50_Index
+		dc.w	loc_16006-Obj50_Index
+		dc.w	loc_16030-Obj50_Index
+		dc.w	Obj50_Routine08-Obj50_Index
+		dc.w	Obj50_Routine0A-Obj50_Index
 ; ---------------------------------------------------------------------------
 
 Obj50_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj50,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Aquis,1,0),obGfx(a0)
+		move.w	#ArtTile_Aquis|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)
@@ -46,7 +46,7 @@ Obj50_Init:
 		addi.w	#$A,obX(a1)
 		addi.w	#-6,obY(a1)
 		move.l	#Map_Obj50,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 		ori.b	#4,obRender(a1)
 		move.b	#3,obPriority(a1)
 		move.b	obStatus(a0),obStatus(a1)
@@ -66,9 +66,9 @@ loc_15FDA:
 		bsr.w	sub_161D8
 		jmpto	JmpTo3_MarkObjGone
 ; ---------------------------------------------------------------------------
-Obj50_SubIndex:	dc.w loc_16046-Obj50_SubIndex
-		dc.w loc_16058-Obj50_SubIndex
-		dc.w loc_16066-Obj50_SubIndex
+Obj50_SubIndex:	dc.w	loc_16046-Obj50_SubIndex
+		dc.w	loc_16058-Obj50_SubIndex
+		dc.w	loc_16066-Obj50_SubIndex
 ; ---------------------------------------------------------------------------
 
 loc_16006:
@@ -129,7 +129,7 @@ locret_16084:
 ; ---------------------------------------------------------------------------
 
 loc_16086:
-		st	objoff_2D(a0)
+		st.b	objoff_2D(a0)
 		jsrto	JmpTo_FindFreeObj
 		bne.s	locret_160F2
 		_move.b	#id_Obj50,obID(a1)
@@ -137,7 +137,7 @@ loc_16086:
 		move.w	obX(a0),obX(a1)
 		move.w	obY(a0),obY(a1)
 		move.l	#Map_Obj50,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 		ori.b	#4,obRender(a1)
 		move.b	#3,obPriority(a1)
 		move.b	#$E5,obColType(a1)
@@ -400,7 +400,7 @@ loc_16306:
 		move.w	obX(a0),obX(a1)
 		move.w	obY(a0),obY(a1)
 		move.l	obMap(a0),obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 		ori.b	#4,obRender(a1)
 		move.b	#3,obPriority(a1)
 		move.w	#-$100,obVelY(a1)
@@ -430,7 +430,7 @@ loc_16378:
 		_move.b	obID(a0),obID(a1)
 		move.b	#$A,obRoutine(a1)
 		move.l	obMap(a0),obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 
 loc_1639A:
 	if RemoveJmpTos

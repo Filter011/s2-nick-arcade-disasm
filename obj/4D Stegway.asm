@@ -14,7 +14,7 @@ Obj4D_Index:	dc.w Obj4D_Init-Obj4D_Index
 
 Obj4D_Init:
 		move.l	#Map_Obj4D,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Stegway,1,0),obGfx(a0)
+		move.w	#ArtTile_Stegway|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)

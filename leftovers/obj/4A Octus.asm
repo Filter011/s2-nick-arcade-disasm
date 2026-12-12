@@ -35,7 +35,7 @@ Obj4A_PB_Index:	dc.w .loc_16ADE-Obj4A_PB_Index
 
 .loc_16ADE:
 		move.l	#Map_Obj4A_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Octus,1,0),obGfx(a0)
+		move.w	#ArtTile_Octus|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)
@@ -112,7 +112,7 @@ Obj4A_PB_Main:
 		move.b	#4,obRoutine(a1)
 		move.l	#Map_Obj4A_PB,obMap(a1)
 		move.b	#4,obFrame(a1)
-		move.w	#make_art_tile(ArtTile_Octus_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Octus_Child|palette_line_1,obGfx(a1)
 		move.b	#3,obPriority(a1)
 		move.b	#16,obActWid(a1)
 		move.w	obX(a0),obX(a1)
@@ -127,7 +127,7 @@ Obj4A_PB_Main:
 		_move.b	#id_Obj4A,obID(a1)
 		move.b	#6,obRoutine(a1)
 		move.l	#Map_Obj4A_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Octus_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Octus_Child|palette_line_1,obGfx(a1)
 		move.b	#4,obPriority(a1)
 		move.b	#16,obActWid(a1)
 		move.w	obX(a0),obX(a1)

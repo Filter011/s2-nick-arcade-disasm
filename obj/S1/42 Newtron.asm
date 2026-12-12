@@ -16,7 +16,7 @@ Obj42_Index:	dc.w Obj42_Init-Obj42_Index
 Obj42_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_obj42,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Newtron,0,0),obGfx(a0)
+		move.w	#ArtTile_Newtron,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#4,obPriority(a0)
@@ -33,11 +33,12 @@ Obj42_Main
 		bsr.w	AnimateSprite
 		bra.w	MarkObjGone
 ; ===========================================================================
-Obj42_Main_Index:	dc.w Obj42_ChkDistance-Obj42_Main_Index
-			dc.w Obj42_Type00-Obj42_Main_Index
-			dc.w Obj42_ChkFloor-Obj42_Main_Index
-			dc.w Obj42_Move-Obj42_Main_Index
-			dc.w Obj42_Type02-Obj42_Main_Index
+Obj42_Main_Index:
+		dc.w Obj42_ChkDistance-Obj42_Main_Index
+		dc.w Obj42_Type00-Obj42_Main_Index
+		dc.w Obj42_ChkFloor-Obj42_Main_Index
+		dc.w Obj42_Move-Obj42_Main_Index
+		dc.w Obj42_Type02-Obj42_Main_Index
 ; ===========================================================================
 ; loc_EC26:
 Obj42_ChkDistance:
@@ -55,7 +56,7 @@ loc_EC3E:
 		move.b	#1,obAnim(a0)
 		tst.b	obSubtype(a0)
 		beq.s	locret_EC6A
-		move.w	#make_art_tile(ArtTile_Newtron,1,0),obGfx(a0)
+		move.w	#ArtTile_Newtron|palette_line_1,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#8,ob2ndRout(a0)
 		move.b	#4,obAnim(a0)

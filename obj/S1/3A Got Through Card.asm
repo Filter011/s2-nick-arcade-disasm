@@ -46,7 +46,7 @@ Obj3A_Init:
 loc_BB94:
 		move.b	d0,obFrame(a1)
 		move.l	#Map_Got,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Title_Card,0,1),obGfx(a1)
+		move.w	#ArtTile_Title_Card|high_priority,obGfx(a1)
 		bsr.w	Adjust2PArtPointer2
 		move.b	#0,obRender(a1)
 		lea	object_size(a1),a1
@@ -121,7 +121,7 @@ Obj3A_ChkBonus:
 		move.w	#sfx_Cash,d0
 		jsr	(QueueSound2).l
 		addq.b	#2,obRoutine(a0)
-		cmpi.w	#(id_SBZ<<8)+1,(Current_ZoneAndAct).w
+		cmpi.w	#id_SBZ_act2,(Current_ZoneAndAct).w
 		bne.s	Obj3A_SetDelay
 		addq.b	#4,obRoutine(a0)
 ; loc_BC5E:

@@ -15,7 +15,7 @@ MDis_Index:	dc.w MDis_Main-MDis_Index
 MDis_Main:	; Routine 0
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj24,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Missile_Disolve,0,0),obGfx(a0)
+		move.w	#ArtTile_Missile_Disolve,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#1,obPriority(a0)
@@ -65,7 +65,7 @@ ExItem_Animal:	; Routine 0
 ExItem_Main:	; Routine 2
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_ExplodeItem,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Explosion,0,0),obGfx(a0)
+		move.w	#ArtTile_Explosion,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#1,obPriority(a0)
@@ -104,7 +104,7 @@ ExBom_Index:	dc.w ExBom_Main-ExBom_Index
 ExBom_Main:	; Routine 0
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_ExplodeBomb,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Explosion,0,0),obGfx(a0)
+		move.w	#ArtTile_Explosion,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#1,obPriority(a0)

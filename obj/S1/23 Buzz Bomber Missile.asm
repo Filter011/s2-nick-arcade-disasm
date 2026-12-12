@@ -24,7 +24,7 @@ Obj23_Init:
 		bpl.s	Obj23_ChkDel
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_obj23,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Buzz_Bomber,1,0),obGfx(a0)
+		move.w	#ArtTile_Buzz_Bomber|palette_line_1,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#3,obPriority(a0)
@@ -51,8 +51,6 @@ Obj23_Animate:
 ; Subroutine to	check if the Buzz Bomber which fired the missile has been
 ; destroyed, and if it has, deletes the missile
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 
 ; loc_A5DE:
 Obj23_ChkDel:

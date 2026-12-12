@@ -18,7 +18,7 @@ Hog_Main:	; Routine 0
 		move.b	#19,obHeight(a0)
 		move.b	#8,obWidth(a0)
 		move.l	#Map_S1Obj1E,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Ball_Hog,1,0),obGfx(a0)
+		move.w	#ArtTile_Ball_Hog|palette_line_1,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#4,obPriority(a0)

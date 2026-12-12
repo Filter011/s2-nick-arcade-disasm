@@ -16,7 +16,7 @@ Obj05_Index:	dc.w Obj05_Init-Obj05_Index
 Obj05_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Tails,obMap(a0)
-		move.w	#make_art_tile(ArtTile_TailsTails,0,0),obGfx(a0)
+		move.w	#ArtTile_TailsTails,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#2,obPriority(a0)
 		move.b	#24,obActWid(a0)

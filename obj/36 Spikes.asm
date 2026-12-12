@@ -8,22 +8,22 @@ Obj36:
 		move.w	Obj36_Index(pc,d0.w),d1
 		jmp	Obj36_Index(pc,d1.w)
 ; ---------------------------------------------------------------------------
-Obj36_Index:	dc.w loc_C682-Obj36_Index
-		dc.w loc_C6CE-Obj36_Index
+Obj36_Index:	dc.w	loc_C682-Obj36_Index
+		dc.w	loc_C6CE-Obj36_Index
 Obj36_Conf:
-		dc.b 0,16	; 0
-		dc.b 0,16	; 1
-		dc.b 0,16	; 2
-		dc.b 0,16	; 3
-		dc.b 0,16	; 4
-		dc.b 0,16	; 5
+		dc.b	0,16	; 0
+		dc.b	0,16	; 1
+		dc.b	0,16	; 2
+		dc.b	0,16	; 3
+		dc.b	0,16	; 4
+		dc.b	0,16	; 5
 		even
 ; ---------------------------------------------------------------------------
 
 loc_C682:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj36,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Spikes,1,0),obGfx(a0)
+		move.w	#ArtTile_Spikes|palette_line_1,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#4,obPriority(a0)
@@ -133,9 +133,9 @@ sub_C788:
 ; End of function sub_C788
 
 ; ---------------------------------------------------------------------------
-off_C798:	dc.w locret_C79E-off_C798
-		dc.w loc_C7A0-off_C798
-		dc.w loc_C7B4-off_C798
+off_C798:	dc.w	locret_C79E-off_C798
+		dc.w	loc_C7A0-off_C798
+		dc.w	loc_C7B4-off_C798
 ; ---------------------------------------------------------------------------
 
 locret_C79E:

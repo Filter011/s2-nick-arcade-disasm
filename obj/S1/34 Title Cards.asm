@@ -21,13 +21,13 @@ Obj34_CheckLZ4:
 		movea.l	a0,a1
 		moveq	#0,d0
 		move.b	(Current_Zone).w,d0
-		cmpi.w	#(id_LZ<<8)+3,(Current_ZoneAndAct).w
+		cmpi.w	#id_LZ_act4,(Current_ZoneAndAct).w
 		bne.s	Obj34_CheckFZ
 		moveq	#5,d0
 
 Obj34_CheckFZ:
 		move.w	d0,d2
-		cmpi.w	#(id_SBZ<<8)+2,(Current_ZoneAndAct).w
+		cmpi.w	#id_FZ,(Current_ZoneAndAct).w
 		bne.s	Obj34_CheckConfig
 		moveq	#6,d0
 		moveq	#$B,d2
@@ -61,7 +61,7 @@ Obj34_ActNumber:
 Obj34_MakeSprite:
 		move.b	d0,obFrame(a1)
 		move.l	#Map_Card,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Title_Card,0,1),obGfx(a1)
+		move.w	#ArtTile_Title_Card|high_priority,obGfx(a1)
 		bsr.w	Adjust2PArtPointer2
 		move.b	#120,obActWid(a1)
 		move.b	#0,obRender(a1)

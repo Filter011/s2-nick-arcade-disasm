@@ -64,7 +64,7 @@ loc_167CE:
 
 Obj4B_Init:
 		move.l	#Map_obj4B,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Buzzer,0,0),obGfx(a0)
+		move.w	#ArtTile_Buzzer,obGfx(a0)
 		jsrto	JmpTo2_Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
@@ -82,7 +82,7 @@ Obj4B_Init:
 		_move.b	#id_Obj4B,obID(a1)			; load obj4B
 		move.b	#4,obRoutine(a1)		; => Obj4B_Flame
 		move.l	#Map_obj4B,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Buzzer,0,0),obGfx(a1)
+		move.w	#ArtTile_Buzzer,obGfx(a1)
 		jsrto	JmpTo_Adjust2PArtPointer2
 		move.b	#4,obPriority(a1)
 		move.b	#16,obActWid(a1)
@@ -137,7 +137,7 @@ JmpTo6_ObjectMove	; JmpTo
 ; ---------------------------------------------------------------------------
 ; loc_168E6:
 Obj4B_TurnAround:
-		sf	Obj4B_shooting_flag(a0)			; reenable shooting
+		sf.b	Obj4B_shooting_flag(a0)			; reenable shooting
 		neg.w	obVelX(a0)			; reverse movement direction
 		bchg	#0,obRender(a0)
 		bchg	#0,obStatus(a0)
@@ -208,7 +208,7 @@ Obj4B_ShootProjectile:
 		_move.b	#id_Obj4B,obID(a1)			; load obj4B
 		move.b	#6,obRoutine(a1)		; => Obj4B_Projectile
 		move.l	#Map_obj4B,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Buzzer,0,0),obGfx(a1)
+		move.w	#ArtTile_Buzzer,obGfx(a1)
 		jsrto	JmpTo_Adjust2PArtPointer2
 		move.b	#4,obPriority(a1)
 		move.b	#$98,obColType(a1)

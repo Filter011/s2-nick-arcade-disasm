@@ -4,7 +4,7 @@
 OscillateNumInit:
 		lea	(v_oscillate).w,a1
 		lea	(.baselines).l,a2
-		moveq	#bytesToWcnt(.baselines_end-.baselines),d1
+		moveq	#(.baselines_end-.baselines)/2-1,d1
 
 	.loop:
 		move.w	(a2)+,(a1)+			; copy baseline values to RAM
@@ -39,7 +39,7 @@ OscillateNumDo:
 		lea	(v_oscillate).w,a1
 		lea	(.settings).l,a2
 		move.w	(a1)+,d3	; get oscillation direction bitfield
-		moveq	#bytesToLcnt(.settings_end-.settings),d1
+		moveq	#(.settings_end-.settings)/4-1,d1
 
 .loop:
 		move.w	(a2)+,d2	; get frequency

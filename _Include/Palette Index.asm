@@ -7,7 +7,7 @@
 makePalEntry:	macro paletteLabel,paletteRAMaddress,paletteSize,{INTLABEL},{GLOBALSYMBOLS}
 __LABEL__: = (*-Pal_Index)/8
 	dc.l paletteLabel
-	dc.w paletteRAMaddress,bytesToWcnt(paletteSize)
+	dc.w paletteRAMaddress,(paletteSize)/2-1
 	endm
 
 Pal_Index:
@@ -25,7 +25,7 @@ palid_CPZ:		makePalEntry	Pal_CPZ,		v_palette_line_2,	16*3
 palid_EHZ:		makePalEntry	Pal_EHZ,		v_palette_line_2,	16*3
 palid_HPZ:		makePalEntry	Pal_HPZ,		v_palette_line_2,	16*3
 palid_HTZ1:		makePalEntry	Pal_HTZ,		v_palette_line_2,	16*3
-palid_Special:		makePalEntry	Pal_S1SpecialStage,	v_palette_line_1,16*4
+palid_Special:		makePalEntry	Pal_S1SpecialStage,	v_palette_line_1,	16*4
 palid_HPZWater:		makePalEntry	Pal_HPZWater,		v_palette_line_1,	16*4
 
 ; the following are leftover Sonic 1 entries

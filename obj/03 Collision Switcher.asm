@@ -19,7 +19,7 @@ Obj03_Index:	dc.w Obj03_Init-Obj03_Index
 Obj03_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj03,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Ring,1,0),obGfx(a0)
+		move.w	#ArtTile_Ring|palette_line_1,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#16,obActWid(a0)

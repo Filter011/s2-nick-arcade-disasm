@@ -43,7 +43,7 @@ Obj4B_PB_Flame:
 
 Obj4B_PB_Init:
 		move.l	#Map_Obj4B_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Buzzer,0,0),obGfx(a0)
+		move.w	#ArtTile_Buzzer,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)
@@ -60,7 +60,7 @@ Obj4B_PB_Init:
 		_move.b	#id_Obj4B,obID(a1)			; load obj4B
 		move.b	#4,obRoutine(a1)		; => Obj4B_PB_Flame
 		move.l	#Map_Obj4B_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Buzzer,0,0),obGfx(a1)
+		move.w	#ArtTile_Buzzer,obGfx(a1)
 		move.b	#4,obPriority(a1)
 		move.b	#16,obActWid(a1)
 		move.b	obStatus(a0),obStatus(a1)
@@ -180,7 +180,7 @@ Obj4B_PB_ShootProjectile:
 		_move.b	#id_Obj4B,obID(a1)			; load obj4B
 		move.b	#6,obRoutine(a1)		; => Obj4B_Projectile
 		move.l	#Map_Obj4B_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Buzzer,0,0),obGfx(a1)
+		move.w	#ArtTile_Buzzer,obGfx(a1)
 		move.b	#4,obPriority(a1)
 		move.b	#16,obActWid(a1)
 		move.b	obStatus(a0),obStatus(a1)

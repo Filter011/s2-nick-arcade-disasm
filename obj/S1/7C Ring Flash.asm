@@ -17,7 +17,7 @@ Obj_S1Obj7C_Index:dc.w loc_AB50-Obj_S1Obj7C_Index
 loc_AB50:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_S1Obj7C,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Giant_Ring_Flash,1,0),obGfx(a0)
+		move.w	#ArtTile_Giant_Ring_Flash|palette_line_1,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#0,obPriority(a0)

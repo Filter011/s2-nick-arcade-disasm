@@ -17,7 +17,7 @@ Cred_PB_Main:	; Routine 0
 		move.w	#$120,obX(a0)
 		move.w	#$F0,obScreenY(a0)
 		move.l	#Map_Cred_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Credits_Font,0,0),obGfx(a0)
+		move.w	#ArtTile_Credits_Font,obGfx(a0)
 		bsr.w	$175A8+$714	;	JmpTo5_Adjust2PArtPointer
 		move.w	(v_creditsnum).w,d0 ; load credits index number
 		move.b	d0,obFrame(a0)	; display appropriate sprite
@@ -27,7 +27,7 @@ Cred_PB_Main:	; Routine 0
 		cmpi.b	#GameModeID_TitleScreen,(v_gamemode).w ; is the mode #4 (title screen)?
 		bne.s	Cred_PB_Display	; if not, branch
 
-		move.w	#make_art_tile(ArtTile_Title_Sonic,0,0),obGfx(a0)
+		move.w	#ArtTile_Title_Sonic,obGfx(a0)
 		bsr.w	$175A8+$714	;	JmpTo5_Adjust2PArtPointer
 		move.b	#$A,obFrame(a0)	; display "SONIC TEAM PRESENTS"
 		tst.b	(f_creditscheat).w ; is hidden credits cheat on?

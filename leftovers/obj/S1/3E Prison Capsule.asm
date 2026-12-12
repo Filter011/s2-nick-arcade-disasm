@@ -31,7 +31,7 @@ Pri_Var_PB:
 
 Pri_Main_PB:	; Routine 0
 		move.l	#Map_Pri_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Prison_Capsule,0,0),obGfx(a0)
+		move.w	#ArtTile_Prison_Capsule,obGfx(a0)
 		bsr.w	$184AC+$2FC	;	JmpTo7_Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.w	obY(a0),pri_origY(a0)

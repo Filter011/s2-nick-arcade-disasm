@@ -8,14 +8,14 @@ Obj49:
 		move.w	Obj49_Index(pc,d0.w),d1
 		jmp	Obj49_Index(pc,d1.w)
 ; ---------------------------------------------------------------------------
-Obj49_Index:	dc.w Obj49_Init-Obj49_Index
-		dc.w Obj49_Main-Obj49_Index
+Obj49_Index:	dc.w	Obj49_Init-Obj49_Index
+		dc.w	Obj49_Main-Obj49_Index
 ; ---------------------------------------------------------------------------
 
 Obj49_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj49,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Waterfall,1,0),obGfx(a0)
+		move.w	#ArtTile_Waterfall|palette_line_1,obGfx(a0)
 		jsrto	JmpTo_Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#32,obActWid(a0)

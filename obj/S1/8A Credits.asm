@@ -17,7 +17,7 @@ Cred_Main:	; Routine 0
 		move.w	#$120,obX(a0)
 		move.w	#$F0,obScreenY(a0)
 		move.l	#Map_Cred,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Credits_Font,0,0),obGfx(a0)
+		move.w	#ArtTile_Credits_Font,obGfx(a0)
 		jsrto	JmpTo5_Adjust2PArtPointer
 		move.w	(v_creditsnum).w,d0 ; load credits index number
 		move.b	d0,obFrame(a0)	; display appropriate sprite
@@ -28,10 +28,10 @@ Cred_Main:	; Routine 0
 		bne.s	Cred_Display	; if not, branch
 
 	if FixBugs
-		move.w	#make_art_tile(ArtTile_Sonic_Team_Font,0,0),obGfx(a0)
+		move.w	#ArtTile_Sonic_Team_Font,obGfx(a0)
 	else
 		; Bug: This is using the incorrect address of VRAM!
-		move.w	#make_art_tile(ArtTile_Title_Sonic,0,0),obGfx(a0)
+		move.w	#ArtTile_Title_Sonic,obGfx(a0)
 	endif
 		jsrto	JmpTo5_Adjust2PArtPointer
 		move.b	#$A,obFrame(a0)	; display "SONIC TEAM PRESENTS"

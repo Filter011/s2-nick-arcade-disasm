@@ -9,22 +9,22 @@ Obj1C_Index:	dc.w loc_93F4-Obj1C_Index
 		dc.w loc_9464-Obj1C_Index
 Obj1C_Conf:
 		dc.l Map_obj11_HPZ
-		dc.w make_art_tile(ArtTile_HPZ_Bridge,3,0)
+		dc.w ArtTile_HPZ_Bridge|palette_line_3
 		dc.b   3,  4,  1,  0
 		dc.l Map_Obj1C_01
-		dc.w make_art_tile(ArtTile_HPZ_Orb,3,1)
+		dc.w ArtTile_HPZ_Orb|palette_line_3|high_priority
 		dc.b   0,$10,  1,  0
 		dc.l Map_obj11_EHZ
-		dc.w make_art_tile(ArtTile_EHZ_Bridge,2,0)
+		dc.w ArtTile_EHZ_Bridge|palette_line_2
 		dc.b   1,  4,  1,  0
 		dc.l Map_obj11_GHZ
-		dc.w make_art_tile(ArtTile_GHZ_Bridge,2,0)
+		dc.w ArtTile_GHZ_Bridge|palette_line_2
 		dc.b   1,$10,  1,  0
 		dc.l Map_Obj16
-		dc.w make_art_tile(ArtTile_HtzZipline,2,0)
+		dc.w ArtTile_HtzZipline|palette_line_2
 		dc.b   1,  8,  4,  0
 		dc.l Map_Obj16
-		dc.w make_art_tile(ArtTile_HtzZipline,2,0)
+		dc.w ArtTile_HtzZipline|palette_line_2
 		dc.b   2,  8,  4,  0
 ; ---------------------------------------------------------------------------
 

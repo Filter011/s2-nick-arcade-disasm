@@ -22,7 +22,7 @@ Obj19_WidthArray:
 Obj19_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj19,obMap(a0)
-		move.w	#make_art_tile(ArtTile_CPZ_Platform,3,0),obGfx(a0)
+		move.w	#ArtTile_CPZ_Platform|palette_line_3,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		moveq	#0,d0

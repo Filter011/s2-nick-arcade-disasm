@@ -20,7 +20,7 @@ obj0B_delay = objoff_36
 loc_141C8:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj0B,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Level,3,1),obGfx(a0)
+		move.w	#ArtTile_Level|palette_line_3|high_priority,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#16,obActWid(a0)

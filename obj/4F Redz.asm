@@ -15,7 +15,7 @@ Obj4F_Index:	dc.w Obj4F_Init-Obj4F_Index
 
 Obj4F_Init:
 		move.l	#Map_obj4F,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Redz,0,0),obGfx(a0)
+		move.w	#ArtTile_Redz,obGfx(a0)
 		move.b	#4,obRender(a0)
 		move.b	#4,obPriority(a0)
 		move.b	#16,obActWid(a0)

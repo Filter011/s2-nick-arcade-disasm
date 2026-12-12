@@ -9,15 +9,15 @@ Obj79:
 		jsr	Obj79_Index(pc,d1.w)
 		jmp	(MarkObjGone).l
 ; ---------------------------------------------------------------------------
-Obj79_Index:	dc.w Obj79_Init-Obj79_Index
-		dc.w Obj79_Main-Obj79_Index
-		dc.w Obj79_AfterHit-Obj79_Index
+Obj79_Index:	dc.w	Obj79_Init-Obj79_Index
+		dc.w	Obj79_Main-Obj79_Index
+		dc.w	Obj79_AfterHit-Obj79_Index
 ; ---------------------------------------------------------------------------
 
 Obj79_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj79,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Lamppost,0,0),obGfx(a0)
+		move.w	#ArtTile_Lamppost,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#8,obActWid(a0)
@@ -58,6 +58,9 @@ Obj79_Main:
 		lea	(v_objstate).w,a2
 		moveq	#0,d0
 		move.b	obRespawnNo(a0),d0
+	if FixBugs
+		beq.w	locret_135CA
+	endif
 		bset	#0,2(a2,d0.w)
 		move.b	#4,obRoutine(a0)
 		bra.w	locret_135CA
@@ -81,6 +84,9 @@ Obj79_HitLamp:
 		lea	(v_objstate).w,a2
 		moveq	#0,d0
 		move.b	obRespawnNo(a0),d0
+	if FixBugs
+		beq.s	locret_135CA
+	endif
 		bset	#0,2(a2,d0.w)
 
 locret_135CA:

@@ -57,7 +57,7 @@ loc_A832:
 		move.w	obX(a0),objoff_32(a1)
 		move.w	d3,obY(a1)
 		move.l	#Map_Ring,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Ring,1,0),obGfx(a1)
+		move.w	#ArtTile_Ring|palette_line_1,obGfx(a1)
 		bsr.w	Adjust2PArtPointer2
 		move.b	#4,obRender(a1)
 		move.b	#2,obPriority(a1)
@@ -102,21 +102,21 @@ loc_A8DA:
 
 CollectRing:
 		addq.w	#1,(v_rings).w	; add 1 to rings
-		ori.b	#1,(f_ringcount).w ; update the rings counter
+		ori.b	#1,(f_ringcount).w	; update the rings counter
 		move.w	#sfx_Ring,d0	; play ring sound
-		cmpi.w	#100,(v_rings).w ; do you have < 100 rings?
+		cmpi.w	#100,(v_rings).w	; do you have < 100 rings?
 		blo.s	.playsnd	; if yes, branch
-		bset	#1,(v_lifecount).w ; update lives counter
+		bset	#1,(v_lifecount).w	; update lives counter
 		beq.s	.got100
-		cmpi.w	#200,(v_rings).w ; do you have < 200 rings?
+		cmpi.w	#200,(v_rings).w	; do you have < 200 rings?
 		blo.s	.playsnd	; if yes, branch
-		bset	#2,(v_lifecount).w ; update lives counter
+		bset	#2,(v_lifecount).w	; update lives counter
 		bne.s	.playsnd
 
 .got100:
 		addq.b	#1,(v_lives).w	; add 1 to the number of lives you have
-		addq.b	#1,(f_lifecount).w ; update the lives counter
-		move.w	#bgm_ExtraLife,d0 ; play extra life music
+		addq.b	#1,(f_lifecount).w	; update the lives counter
+		move.w	#bgm_ExtraLife,d0	; play extra life music
 
 .playsnd:
 		jmp	(QueueSound2).l
@@ -167,7 +167,7 @@ loc_A956:
 		move.w	obX(a0),obX(a1)
 		move.w	obY(a0),obY(a1)
 		move.l	#Map_Ring,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Ring,1,0),obGfx(a1)
+		move.w	#ArtTile_Ring|palette_line_1,obGfx(a1)
 		bsr.w	Adjust2PArtPointer2
 		move.b	#4,obRender(a1)
 		move.b	#3,obPriority(a1)

@@ -8,15 +8,15 @@ Obj52:
 		move.w	Obj52_Index(pc,d0.w),d1
 		jmp	Obj52_Index(pc,d1.w)
 ; ---------------------------------------------------------------------------
-Obj52_Index:	dc.w Obj52_Init-Obj52_Index
-		dc.w Obj52_Main-Obj52_Index
-		dc.w loc_15C48-Obj52_Index
+Obj52_Index:	dc.w	Obj52_Init-Obj52_Index
+		dc.w	Obj52_Main-Obj52_Index
+		dc.w	loc_15C48-Obj52_Index
 ; ---------------------------------------------------------------------------
 
 Obj52_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj52,obMap(a0)
-		move.w	#make_art_tile(ArtTile_BFish,1,0),obGfx(a0)
+		move.w	#ArtTile_BFish|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)
@@ -69,6 +69,7 @@ loc_15C06:
 		move.w	#-1,objoff_3A(a0)
 		move.b	#2,obAnim(a0)
 		move.w	#1,objoff_3E(a0)
+
 	if RemoveJmpTos
 JmpTo2_MarkObjGone	; JmpTo
 	endif

@@ -15,7 +15,7 @@ Obj4C_PB_Index:	dc.w Obj4C_PB_Init-Obj4C_PB_Index
 
 Obj4C_PB_Init:
 		move.l	#Map_Obj4C_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_BBat,1,0),obGfx(a0)
+		move.w	#ArtTile_BBat|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)

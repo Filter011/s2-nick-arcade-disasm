@@ -15,7 +15,7 @@ Obj16_Index:	dc.w Obj16_Init-Obj16_Index
 Obj16_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj16,obMap(a0)
-		move.w	#make_art_tile(ArtTile_HtzZipline,2,0),obGfx(a0)
+		move.w	#ArtTile_HtzZipline|palette_line_2,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 	if FixBugs
 		ori.b	#4,obRender(a0)

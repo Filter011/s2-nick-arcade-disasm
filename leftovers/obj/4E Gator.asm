@@ -14,7 +14,7 @@ Obj4E_PB_Index:	dc.w Obj4E_PB_Init-Obj4E_PB_Index
 
 Obj4E_PB_Init:
 		move.l	#Map_Obj4E_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Gator,1,0),obGfx(a0)
+		move.w	#ArtTile_Gator|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)

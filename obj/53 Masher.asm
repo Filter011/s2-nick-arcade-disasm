@@ -9,14 +9,14 @@ Obj53:
 		jsr	Obj53_Index(pc,d1.w)
 		jmpto	JmpTo7_MarkObjGone
 ; ===========================================================================
-Obj53_Index:	dc.w Obj53_Init-Obj53_Index
-		dc.w Obj53_Main-Obj53_Index
+Obj53_Index:	dc.w	Obj53_Init-Obj53_Index
+		dc.w	Obj53_Main-Obj53_Index
 ; ===========================================================================
 
 Obj53_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_obj53,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Masher,0,0),obGfx(a0)
+		move.w	#ArtTile_Masher,obGfx(a0)
 		jsrto	JmpTo3_Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#4,obPriority(a0)

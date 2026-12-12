@@ -15,7 +15,7 @@ Obj12_Index:	dc.w Obj12_Init-Obj12_Index
 Obj12_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj12,obMap(a0)
-		move.w	#make_art_tile(ArtTile_HPZ_Emerald,3,0),obGfx(a0)
+		move.w	#ArtTile_HPZ_Emerald|palette_line_3,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#32,obActWid(a0)

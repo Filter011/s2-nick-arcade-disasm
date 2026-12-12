@@ -15,7 +15,7 @@ Rock_Index:	dc.w Rock_Main-Rock_Index
 Rock_Main:	; Routine 0
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj3B,obMap(a0)
-		move.w	#make_art_tile(ArtTile_GHZ_Purple_Rock,3,0),obGfx(a0)
+		move.w	#ArtTile_GHZ_Purple_Rock|palette_line_3,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#19,obActWid(a0)

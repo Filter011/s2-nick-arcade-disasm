@@ -19,13 +19,13 @@ Obj08_Init:
 		ori.b	#4,obRender(a0)
 		move.b	#1,obPriority(a0)
 		move.b	#16,obActWid(a0)
-		move.w	#make_art_tile(ArtTile_LZ_Splash,2,0),obGfx(a0)
+		move.w	#ArtTile_LZ_Splash|palette_line_2,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.w	(v_player+obX).w,obX(a0)
 	if FixBugs
-		cmpa.w	#v_splash,a0
-		beq.s	Obj08_Display
-		move.w	(v_player2+obX).w,obX(a0)
+		cmpa.w	#v_splash,a0	; is the splash created by Sonic?
+		beq.s	Obj08_Display	; if so, branch
+		move.w	(v_player2+obX).w,obX(a0)	; otherwise, use Tails' x position
 	endif
 
 Obj08_Display:

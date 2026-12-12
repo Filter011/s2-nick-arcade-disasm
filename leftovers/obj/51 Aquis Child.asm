@@ -19,7 +19,7 @@ Obj51_PB:
 .loc_1653E:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj50_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Aquis,1,0),obGfx(a0)
+		move.w	#ArtTile_Aquis|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)
@@ -154,7 +154,7 @@ Obj51_PB:
 		move.w	obX(a0),obX(a1)
 		move.w	obY(a0),obY(a1)
 		move.l	#Map_Obj50_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Aquis_Child,1,0),obGfx(a1)
+		move.w	#ArtTile_Aquis_Child|palette_line_1,obGfx(a1)
 		ori.b	#4,obRender(a1)
 		move.b	#3,obPriority(a1)
 		move.b	#2,obAnim(a1)

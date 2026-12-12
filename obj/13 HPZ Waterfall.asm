@@ -16,7 +16,7 @@ Obj13_Index:	dc.w loc_1446C-Obj13_Index
 loc_1446C:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj13,obMap(a0)
-		move.w	#make_art_tile(ArtTile_HPZ_Waterfall,3,1),obGfx(a0)
+		move.w	#ArtTile_HPZ_Waterfall|palette_line_3|high_priority,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#16,obActWid(a0)
@@ -47,7 +47,7 @@ sub_144D4:
 		move.w	obX(a0),obX(a1)
 		move.w	obY(a0),obY(a1)
 		move.l	#Map_Obj13,obMap(a1)
-		move.w	#make_art_tile(ArtTile_HPZ_Waterfall,3,1),obGfx(a1)
+		move.w	#ArtTile_HPZ_Waterfall|palette_line_3|high_priority,obGfx(a1)
 		bsr.w	Adjust2PArtPointer2
 		move.b	#4,obRender(a1)
 		move.b	#16,obActWid(a1)

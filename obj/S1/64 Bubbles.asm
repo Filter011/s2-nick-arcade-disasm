@@ -24,7 +24,7 @@ bub_freq = objoff_33		; frequency of bubble spawn
 Bub_Main:	; Routine 0
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Bub,obMap(a0)
-		move.w	#make_art_tile(ArtTile_LZ_Bubbles,0,1),obGfx(a0)
+		move.w	#ArtTile_LZ_Bubbles|high_priority,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#$84,obRender(a0)
 		move.b	#16,obActWid(a0)

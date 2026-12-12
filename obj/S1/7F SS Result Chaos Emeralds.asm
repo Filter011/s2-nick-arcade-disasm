@@ -40,7 +40,7 @@ loc_BF60:
 		addq.b	#1,d2
 		addq.b	#2,obRoutine(a1)
 		move.l	#Map_S1Obj7F,obMap(a1)
-		move.w	#make_art_tile(ArtTile_SS_Results_Emeralds,0,1),obGfx(a1)
+		move.w	#ArtTile_SS_Results_Emeralds|high_priority,obGfx(a1)
 		bsr.w	Adjust2PArtPointer2
 		move.b	#0,obRender(a1)
 		lea	object_size(a1),a1

@@ -17,7 +17,7 @@ Obj55_PB_Index:	dc.w Obj55_PB_Init-Obj55_PB_Index
 ; loc_181E4:
 Obj55_PB_Init:
 		move.l	#Map_Obj55_PB,obMap(a0)
-		move.w	#make_art_tile($400,1,0),obGfx(a0)
+		move.w	#$400|palette_line_1,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#32,obActWid(a0)
 		move.b	#3,obPriority(a0)
@@ -38,7 +38,7 @@ Obj55_PB_Init:
 		move.l	a0,objoff_34(a1)
 		move.l	a1,objoff_34(a0)
 		move.l	#Map_Obj55_PB,obMap(a1)
-		move.w	#make_art_tile($400,0,0),obGfx(a1)
+		move.w	#$400,obGfx(a1)
 		move.b	#4,obRender(a1)
 		move.b	#32,obActWid(a1)
 		move.b	#3,obPriority(a1)
@@ -60,7 +60,7 @@ Obj55_PB_Init:
 		_move.b	#id_Obj55,obID(a1)
 		move.l	a0,objoff_34(a1)
 		move.l	#Map_Obj55a_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_ArtNem_EHZBoss+$10,0,0),obGfx(a1)
+		move.w	#ArtTile_ArtNem_EHZBoss+$10,obGfx(a1)
 		move.b	#1,obTimeFrame(a0)
 		move.b	#4,obRender(a1)
 		move.b	#32,obActWid(a1)
@@ -111,7 +111,7 @@ Obj55_PB_Init:
 		jsr	(AnimateSprite_PB).l
 		jmp	(DisplaySprite_PB).l
 ; ===========================================================================
-.byte_1836E:	dc.b   0,$FF,  1,  0
+.byte_1836E:	dc.b	0,$FF,1,0
 ; ===========================================================================
 
 .loc_18372:
@@ -151,7 +151,7 @@ Obj55_PB_Init:
 .loc_183D4:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj55b_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_ArtNem_EHZBoss+$18,0,0),obGfx(a0)
+		move.w	#ArtTile_ArtNem_EHZBoss+$18,obGfx(a0)
 		move.b	#0,obFrame(a0)
 		move.b	#5,obTimeFrame(a0)
 		movea.l	objoff_34(a0),a1

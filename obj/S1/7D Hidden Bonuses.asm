@@ -33,7 +33,7 @@ Obj7D_Main:
 		bne.s	loc_13804
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj7D,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Hidden_Points,0,1),obGfx(a0)
+		move.w	#ArtTile_Hidden_Points|high_priority,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#0,obPriority(a0)

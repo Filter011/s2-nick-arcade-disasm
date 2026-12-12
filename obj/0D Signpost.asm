@@ -22,7 +22,7 @@ Obj0D_Index:	dc.w Obj0D_Init-Obj0D_Index
 Obj0D_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_obj0D,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Signpost,0,0),obGfx(a0)
+		move.w	#ArtTile_Signpost,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#24,obActWid(a0)
@@ -76,10 +76,10 @@ Obj0D_Sparkle:
 		move.w	d0,obY(a1)
 		move.l	#Map_Ring,obMap(a1)
 	if FixBugs
-		move.w	#make_art_tile(ArtTile_Ring,1,0),obGfx(a1)
+		move.w	#ArtTile_Ring|palette_line_1,obGfx(a1)
 	else
 		; The sparkles when you spin a signpost don't appear!
-		move.w	#make_art_tile(ArtTile_S1_Ring,1,0),obGfx(a1)
+		move.w	#ArtTile_S1_Ring|palette_line_1,obGfx(a1)
 	endif
 		bsr.w	Adjust2PArtPointer2
 		move.b	#4,obRender(a1)
@@ -138,8 +138,6 @@ loc_F0F6:
 ; ---------------------------------------------------------------------------
 ; Subroutine to load the end of act results screen
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 GotThroughAct:
 		tst.b	(v_endcard).w

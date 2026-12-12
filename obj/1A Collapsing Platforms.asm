@@ -12,7 +12,7 @@ Obj1A_Index:	dc.w loc_8C58-Obj1A_Index
 loc_8C58:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_Obj1A,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Level,2,0),obGfx(a0)
+		move.w	#ArtTile_Level|palette_line_2,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		ori.b	#4,obRender(a0)
 		move.b	#4,obPriority(a0)
@@ -21,7 +21,7 @@ loc_8C58:
 		cmpi.b	#id_HPZ,(Current_Zone).w
 		bne.s	loc_8CB0
 		move.l	#Map_Obj1A_HPZ,obMap(a0)
-		move.w	#make_art_tile(ArtTile_HPZ_Platform,2,0),obGfx(a0)
+		move.w	#ArtTile_HPZ_Platform|palette_line_2,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#48,obActWid(a0)
 		move.l	#Obj1A_Conf_HPZ,objoff_3C(a0)

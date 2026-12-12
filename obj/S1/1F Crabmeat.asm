@@ -29,7 +29,7 @@ Crab_Main:	; Routine 0
 		move.b	#16,obHeight(a0)
 		move.b	#8,obWidth(a0)
 		move.l	#Map_obj1F,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Crabmeat,0,0),obGfx(a0)
+		move.w	#ArtTile_Crabmeat,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#3,obPriority(a0)
@@ -154,9 +154,6 @@ loc_966E:
 ; Subroutine to	set the	correct	animation for a	Crabmeat
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-
-
 Crab_SetAni:
 		moveq	#0,d0
 		move.b	obAngle(a0),d3
@@ -196,7 +193,7 @@ Crab_Delete:	; Routine 4
 Crab_BallMain:	; Routine 6
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_obj1F,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Crabmeat,0,0),obGfx(a0)
+		move.w	#ArtTile_Crabmeat,obGfx(a0)
 		bsr.w	Adjust2PArtPointer
 		move.b	#4,obRender(a0)
 		move.b	#3,obPriority(a0)

@@ -18,7 +18,7 @@ Obj54_PB_Index:	dc.w Obj54_PB_Init-Obj54_PB_Index
 
 Obj54_PB_Init:
 		move.l	#Map_Obj54_PB,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Snail,0,0),obGfx(a0)
+		move.w	#ArtTile_Snail,obGfx(a0)
 		ori.b	#4,obRender(a0)
 		move.b	#$A,obColType(a0)
 		move.b	#4,obPriority(a0)
@@ -30,7 +30,7 @@ Obj54_PB_Init:
 		_move.b	#id_Obj54,obID(a1)
 		move.b	#6,obRoutine(a1)
 		move.l	#Map_Obj54_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Snail,1,0),obGfx(a1)
+		move.w	#ArtTile_Snail|palette_line_1,obGfx(a1)
 		move.b	#3,obPriority(a1)
 		move.b	#16,obActWid(a1)
 		move.b	obStatus(a0),obStatus(a1)
@@ -69,7 +69,7 @@ Obj54_PB_Move:
 Obj54_PB_Display:
 		addq.b	#2,obRoutine(a0)
 		move.w	#$14,objoff_30(a0)
-		st	objoff_34(a0)
+		st.b	objoff_34(a0)
 		lea	(Ani_Obj54_PB).l,a1
 		bsr.w	$165F8+$280	;	JmpTo10_AnimateSprite
 		bra.w	$165F8+$286	;	JmpTo2_MarkObjGone_P1
@@ -101,7 +101,7 @@ Obj54_PB_Display:
 		move.w	obVelX(a0),d0
 		asl.w	#2,d0
 		move.w	d0,obVelX(a0)
-		st	objoff_35(a0)
+		st.b	objoff_35(a0)
 		bsr.w	.sub_17714
 
 .locret_17712:
@@ -118,7 +118,7 @@ Obj54_PB_Display:
 		_move.b	#id_Obj54,obID(a1)
 		move.b	#8,obRoutine(a1)
 		move.l	#Map_Obj4B_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_Buzzer,0,0),obGfx(a1)
+		move.w	#ArtTile_Buzzer,obGfx(a1)
 		move.b	#4,obPriority(a1)
 		move.b	#16,obActWid(a1)
 		move.b	obStatus(a0),obStatus(a1)
@@ -166,8 +166,8 @@ Obj54_PB_Display:
 		bchg	#0,obStatus(a0)
 		bchg	#0,obRender(a0)
 		subq.b	#2,obRoutine(a0)
-		sf	objoff_34(a0)
-		sf	objoff_35(a0)
+		sf.b	objoff_34(a0)
+		sf.b	objoff_35(a0)
 		bra.w	$165F8+$286	;	JmpTo2_MarkObjGone_P1
 ; ---------------------------------------------------------------------------
 

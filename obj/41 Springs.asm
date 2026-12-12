@@ -16,22 +16,22 @@ Obj41:
 		out_of_range.w	DeleteObject
 		bra.w	DisplaySprite
 ; ===========================================================================
-Obj41_Index:	dc.w Obj41_Init-Obj41_Index
-		dc.w Obj41_Up-Obj41_Index
-		dc.w Obj41_Horizontal-Obj41_Index
-		dc.w Obj41_Down-Obj41_Index
-		dc.w Obj41_DiagonallyUp-Obj41_Index
-		dc.w Obj41_DiagonallyDown-Obj41_Index
+Obj41_Index:	dc.w	Obj41_Init-Obj41_Index
+		dc.w	Obj41_Up-Obj41_Index
+		dc.w	Obj41_Horizontal-Obj41_Index
+		dc.w	Obj41_Down-Obj41_Index
+		dc.w	Obj41_DiagonallyUp-Obj41_Index
+		dc.w	Obj41_DiagonallyDown-Obj41_Index
 ; ============================================================================
 ; loc_E204:
 Obj41_Init:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_obj41_GHZ,obMap(a0)
-		move.w	#make_art_tile(ArtTile_S1_Spring_Horizontal,0,0),obGfx(a0)
+		move.w	#ArtTile_S1_Spring_Horizontal,obGfx(a0)
 		tst.b	(Current_Zone).w
 		beq.s	.isGHZ
 		move.l	#Map_obj41,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Spring_Vertical,0,0),obGfx(a0)
+		move.w	#ArtTile_Spring_Vertical,obGfx(a0)
 
 .isGHZ:
 		ori.b	#4,obRender(a0)
@@ -44,21 +44,21 @@ Obj41_Init:
 		jmp	Obj41_Init_Subtypes(pc,d0.w)
 ; ===========================================================================
 Obj41_Init_Subtypes:
-		dc.w Obj41_Init_Common-Obj41_Init_Subtypes
-		dc.w Obj41_Init_Horizontal-Obj41_Init_Subtypes
-		dc.w Obj41_Init_Down-Obj41_Init_Subtypes
-		dc.w Obj41_Init_DiagonallyUp-Obj41_Init_Subtypes
-		dc.w Obj41_Init_DiagonallyDown-Obj41_Init_Subtypes
+		dc.w	Obj41_Init_Common-Obj41_Init_Subtypes
+		dc.w	Obj41_Init_Horizontal-Obj41_Init_Subtypes
+		dc.w	Obj41_Init_Down-Obj41_Init_Subtypes
+		dc.w	Obj41_Init_DiagonallyUp-Obj41_Init_Subtypes
+		dc.w	Obj41_Init_DiagonallyDown-Obj41_Init_Subtypes
 ; ===========================================================================
 ; loc_E258:
 Obj41_Init_Horizontal:
 		move.b	#4,obRoutine(a0)
 		move.b	#2,obAnim(a0)
 		move.b	#3,obFrame(a0)
-		move.w	#make_art_tile(ArtTile_S1_Spring_Vertical,0,0),obGfx(a0)
+		move.w	#ArtTile_S1_Spring_Vertical,obGfx(a0)
 		tst.b	(Current_Zone).w
 		beq.s	.isGHZ
-		move.w	#make_art_tile(ArtTile_Spring_Horizontal,0,0),obGfx(a0)
+		move.w	#ArtTile_Spring_Horizontal,obGfx(a0)
 
 .isGHZ:
 		move.b	#8,obActWid(a0)
@@ -76,7 +76,7 @@ Obj41_Init_DiagonallyUp:
 		move.b	#8,obRoutine(a0)
 		move.b	#4,obAnim(a0)
 		move.b	#7,obFrame(a0)
-		move.w	#make_art_tile(ArtTile_Spring_Diagonal,0,0),obGfx(a0)
+		move.w	#ArtTile_Spring_Diagonal,obGfx(a0)
 		bra.s	Obj41_Init_Common
 ; ===========================================================================
 ; loc_E2B2:
@@ -84,7 +84,7 @@ Obj41_Init_DiagonallyDown:
 		move.b	#$A,obRoutine(a0)
 		move.b	#4,obAnim(a0)
 		move.b	#$A,obFrame(a0)
-		move.w	#make_art_tile(ArtTile_Spring_Diagonal,0,0),obGfx(a0)
+		move.w	#ArtTile_Spring_Diagonal,obGfx(a0)
 		bset	#1,obStatus(a0)
 ; loc_E2D0:
 Obj41_Init_Common:
@@ -104,8 +104,8 @@ loc_E2F8:
 ; ===========================================================================
 ; word_E2FE:
 Obj41_Strengths:
-		dc.w -$1000
-		dc.w -$A00
+		dc.w	-$1000
+		dc.w	-$A00
 ; ===========================================================================
 ; loc_E302:
 Obj41_Up:

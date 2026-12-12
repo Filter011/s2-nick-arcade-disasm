@@ -28,7 +28,7 @@ loc_19812:
 		move.w	#16,d4
 		add.w	d5,d5
 		lea	(v_lvlobjspace).w,a1
-		move.w	#bytesToXcnt(v_lvlobjend-v_lvlobjspace,object_size),d6
+		move.w	#(v_lvlobjend-v_lvlobjspace)/object_size-1,d6
 
 loc_19820:
 		move.b	obColType(a1),d0

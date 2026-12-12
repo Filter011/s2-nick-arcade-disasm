@@ -19,14 +19,14 @@ loc_B38E:
 		move.w	#$148,obX(a0)	; this part of code loads Sonic on the Title Screen.
 		move.w	#$C4,obScreenY(a0)
 		move.l	#Map_Obj0E,obMap(a0)
-		move.w	#make_art_tile(ArtTile_Title_Sonic_And_Tails,2,0),obGfx(a0)
+		move.w	#ArtTile_Title_Sonic_And_Tails|palette_line_2,obGfx(a0)
 		move.b	#1,obPriority(a0)
 		move.b	#30-1,obDelayAni(a0)
 		tst.b	obFrame(a0)	; are we on frame 0?
 		beq.s	loc_B3D0	; if so, skip.
 		move.w	#$FC,obX(a0)	; this part of code loads Tails on the Title Screen.
 		move.w	#$CC,obScreenY(a0)
-		move.w	#make_art_tile(ArtTile_Title_Sonic_And_Tails,1,0),obGfx(a0)
+		move.w	#ArtTile_Title_Sonic_And_Tails|palette_line_1,obGfx(a0)
 
 loc_B3D0:
 		bra.w	DisplaySprite

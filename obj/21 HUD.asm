@@ -9,8 +9,8 @@ Obj21:
 		move.w	Obj21_Index(pc,d0.w),d1
 		jmp	Obj21_Index(pc,d1.w)
 ; ===========================================================================
-Obj21_Index:	dc.w Obj21_Init-Obj21_Index
-		dc.w Obj21_Main-Obj21_Index
+Obj21_Index:	dc.w	Obj21_Init-Obj21_Index
+		dc.w	Obj21_Main-Obj21_Index
 ; ===========================================================================
 
 Obj21_Init:
@@ -18,7 +18,7 @@ Obj21_Init:
 		move.w	#$90,obX(a0)
 		move.w	#$108,obScreenY(a0)
 		move.l	#Map_obj21,obMap(a0)
-		move.w	#make_art_tile(ArtTile_HUD,0,0),obGfx(a0)
+		move.w	#ArtTile_HUD,obGfx(a0)
 		jsrto	JmpTo9_Adjust2PArtPointer
 		move.b	#0,obRender(a0)
 		move.b	#0,obPriority(a0)

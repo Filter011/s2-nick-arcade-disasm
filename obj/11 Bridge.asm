@@ -15,21 +15,21 @@ loc_7BB8:
 		moveq	#3,d0
 		bra.w	DisplaySprite3
 ; ---------------------------------------------------------------------------
-Obj11_Index:	dc.w loc_7BC6-Obj11_Index
-		dc.w loc_7CC8-Obj11_Index
-		dc.w loc_7D5A-Obj11_Index
-		dc.w loc_7D5E-Obj11_Index
+Obj11_Index:	dc.w	loc_7BC6-Obj11_Index
+		dc.w	loc_7CC8-Obj11_Index
+		dc.w	loc_7D5A-Obj11_Index
+		dc.w	loc_7D5E-Obj11_Index
 ; ---------------------------------------------------------------------------
 
 loc_7BC6:
 		addq.b	#2,obRoutine(a0)
 		move.l	#Map_obj11_GHZ,obMap(a0)
-		move.w	#make_art_tile(ArtTile_GHZ_Bridge,2,0),obGfx(a0)
+		move.w	#ArtTile_GHZ_Bridge|palette_line_2,obGfx(a0)
 		move.b	#3,obPriority(a0)
 		cmpi.b	#id_EHZ,(Current_Zone).w
 		bne.s	loc_7BFA
 		move.l	#Map_obj11_EHZ,obMap(a0)
-		move.w	#make_art_tile(ArtTile_EHZ_Bridge,2,0),obGfx(a0)
+		move.w	#ArtTile_EHZ_Bridge|palette_line_2,obGfx(a0)
 		move.b	#3,obPriority(a0)
 
 loc_7BFA:
@@ -37,7 +37,7 @@ loc_7BFA:
 		bne.s	loc_7C14
 		addq.b	#4,obRoutine(a0)
 		move.l	#Map_obj11_HPZ,obMap(a0)
-		move.w	#make_art_tile(ArtTile_HPZ_Bridge,3,0),obGfx(a0)
+		move.w	#ArtTile_HPZ_Bridge|palette_line_3,obGfx(a0)
 
 loc_7C14:
 		bsr.w	Adjust2PArtPointer
@@ -109,7 +109,7 @@ locret_7CC6:
 
 loc_7CC8:
 		move.b	obStatus(a0),d0
-		andi.b	#$18,d0
+		andi.b	#standing_mask,d0
 		bne.s	loc_7CDE
 		tst.b	objoff_3E(a0)
 		beq.s	loc_7D0A
@@ -118,7 +118,7 @@ loc_7CC8:
 ; ---------------------------------------------------------------------------
 
 loc_7CDE:
-		andi.b	#$10,d0
+		andi.b	#p2_standing,d0
 		beq.s	loc_7CFA
 		move.b	objoff_3F(a0),d0
 		sub.b	objoff_3B(a0),d0
@@ -179,7 +179,7 @@ loc_7D5A:
 
 loc_7D5E:
 		move.b	obStatus(a0),d0
-		andi.b	#$18,d0
+		andi.b	#standing_mask,d0
 		bne.s	loc_7D74
 		tst.b	objoff_3E(a0)
 		beq.s	loc_7DA0
@@ -188,7 +188,7 @@ loc_7D5E:
 ; ---------------------------------------------------------------------------
 
 loc_7D74:
-		andi.b	#$10,d0
+		andi.b	#p2_standing,d0
 		beq.s	loc_7D90
 		move.b	objoff_3F(a0),d0
 		sub.b	objoff_3B(a0),d0
@@ -227,14 +227,14 @@ loc_7DA0:
 
 sub_7DC0:
 		lea	(v_player2).w,a1
-		moveq	#4,d6
-		moveq	#$3B,d5
+		moveq	#p2_standing_bit,d6
+		moveq	#objoff_3B,d5
 		movem.l	d1-d4,-(sp)
 		bsr.s	sub_7DDA
 		movem.l	(sp)+,d1-d4
 		lea	(v_player).w,a1
-		subq.b	#1,d6
-		moveq	#$3F,d5
+		subq.b	#p2_standing_bit-p1_standing_bit,d6
+		moveq	#objoff_3F,d5
 ; End of function sub_7DC0
 
 
@@ -334,7 +334,7 @@ loc_7E90:
 		bra.s	loc_7EAE
 ; ---------------------------------------------------------------------------
 byte_7E9E:
-		dc.b 1,  2,  1,  2,  1,  2,  1,  2,  0,  1,  0,  0,  0,  0,  0,  1
+		dc.b	1,2,1,2,1,2,1,2,0,1,0,0,0,0,0,1
 		even
 ; ---------------------------------------------------------------------------
 
@@ -342,13 +342,13 @@ loc_7EAE:
 		moveq	#-2,d3
 		moveq	#-2,d4
 		move.b	obStatus(a0),d0
-		andi.b	#8,d0
+		andi.b	#p1_standing,d0
 		beq.s	loc_7EC0
 		move.b	objoff_3F(a0),d3
 
 loc_7EC0:
 		move.b	obStatus(a0),d0
-		andi.b	#$10,d0
+		andi.b	#p2_standing,d0
 		beq.s	loc_7ECE
 		move.b	objoff_3B(a0),d4
 
@@ -405,7 +405,7 @@ loc_7F14:
 loc_7F1E:
 		move.b	d0,(a1)
 		addq.w	#1,d5
-		addq.w	#6,a1
+		addq.w	#next_subspr,a1
 		cmpa.w	a2,a1
 		bne.s	loc_7F30
 		movea.l	objoff_34(a0),a1
@@ -453,7 +453,7 @@ loc_7F7A:
 		swap	d0
 		add.w	objoff_3C(a0),d0
 		move.w	d0,(a1)
-		addq.w	#6,a1
+		addq.w	#next_subspr,a1
 		cmpa.w	a2,a1
 		bne.s	loc_7F9A
 		movea.l	objoff_34(a0),a1
@@ -485,7 +485,7 @@ loc_7FC0:
 		swap	d0
 		add.w	objoff_3C(a0),d0
 		move.w	d0,(a1)
-		addq.w	#6,a1
+		addq.w	#next_subspr,a1
 		cmpa.w	a2,a1
 		bne.s	loc_7FE0
 		movea.l	objoff_34(a0),a1

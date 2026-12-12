@@ -8,12 +8,8 @@ ramaddr function x,-(-x)&$FFFFFFFF
 ; input: 16-bit VRAM address, control port (default is (vdp_control_port).l)
 ; ---------------------------------------------------------------------------
 
-locVRAM:	macro loc,controlport
-		if ("controlport"=="")
-		move.l	#($40000000+(((loc)&$3FFF)<<16)+(((loc)&$C000)>>14)),(vdp_control_port).l
-		else
+locVRAM:	macro loc,controlport=(vdp_control_port).l
 		move.l	#($40000000+(((loc)&$3FFF)<<16)+(((loc)&$C000)>>14)),controlport
-		endif
 		endm
 
 ; ---------------------------------------------------------------------------
@@ -64,18 +60,6 @@ fillVRAM:	macro byte,start,end
 		move.w	#$8F02,(a5) ; Set increment back to 2, since the VDP usually operates on words
 		endm
 
-; calculates initial loop counter value for a dbf loop
-; that writes n bytes total at 4 bytes per iteration
-bytesToLcnt function n,n>>2-1
-
-; calculates initial loop counter value for a dbf loop
-; that writes n bytes total at 2 bytes per iteration
-bytesToWcnt function n,n>>1-1
-
-; calculates initial loop counter value for a dbf loop
-; that writes n bytes total at x bytes per iteration
-bytesToXcnt function n,x,n/x-1
-
 ; macros for defining animated PLC script lists
 zoneanimstart macro {INTLABEL}
 __LABEL__ label *
@@ -116,7 +100,7 @@ clearRAM macro startaddr,endaddr
 	if ((startaddr)&1)
 		move.b	d0,(a1)+
 	endif
-		move.w	#bytesToLcnt((endaddr-startaddr) - ((startaddr)&1)),d1
+		move.w	#((endaddr-startaddr) - ((startaddr)&1))/4-1,d1
 .loop:		move.l	d0,(a1)+
 		dbf	d1,.loop
 	if (((endaddr-startaddr) - ((startaddr)&1))&2)
@@ -140,7 +124,7 @@ stopZ80:	macro
 ; ---------------------------------------------------------------------------
 
 waitZ80:	macro
-.wait:	btst	#0,(z80_bus_request).l
+.wait:		btst	#0,(z80_bus_request).l
 		bne.s	.wait
 		endm
 
@@ -288,8 +272,6 @@ incbin:		macro path
 		endm
 
 ; macros to convert from tile index to art tiles, block mapping or VRAM address.
-make_art_tile function addr,pal,pri,((pri&1)<<15)|((pal&3)<<13)|(addr&tile_mask)
-make_art_tile_2p function addr,pal,pri,((pri&1)<<15)|((pal&3)<<13)|((addr&tile_mask)>>1)
 make_block_tile function addr,flx,fly,pal,pri,((pri&1)<<15)|((pal&3)<<13)|((fly&1)<<12)|((flx&1)<<11)|(addr&tile_mask)
 make_block_tile_2p function addr,flx,fly,pal,pri,((pri&1)<<15)|((pal&3)<<13)|((fly&1)<<12)|((flx&1)<<11)|((addr&tile_mask)>>1)
 tiles_to_bytes function addr,((addr&$7FF)<<5)

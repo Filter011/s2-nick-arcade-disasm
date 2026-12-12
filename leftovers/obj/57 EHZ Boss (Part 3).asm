@@ -84,8 +84,8 @@ Obj57_PB:
 		move.w	d0,obY(a0)
 		bra.w	$16890+$8D4	;	JmpTo7_DisplaySprite
 ; ---------------------------------------------------------------------------
-.tbl:	dc.w $FF02
-		dc.w $FE01
+.tbl:		dc.w	$FF02
+		dc.w	$FE01
 ; ---------------------------------------------------------------------------
 
 .loc_17952:
@@ -121,9 +121,9 @@ Obj57_PB:
 		jsr	.off_179A8(pc,d1.w)
 		bra.w	$16890+$8D4	;	JmpTo7_DisplaySprite
 ; ---------------------------------------------------------------------------
-.off_179A8:	dc.w .loc_179AE-.off_179A8
-		dc.w .loc_17A22-.off_179A8
-		dc.w .loc_17A3C-.off_179A8
+.off_179A8:	dc.w	.loc_179AE-.off_179A8
+		dc.w	.loc_17A22-.off_179A8
+		dc.w	.loc_17A3C-.off_179A8
 ; ---------------------------------------------------------------------------
 
 .loc_179AE:
@@ -133,7 +133,7 @@ Obj57_PB:
 		_move.b	#id_Obj58,obID(a1)
 		move.l	a0,objoff_34(a1)
 		move.l	#Map_Obj58_PB,obMap(a1)
-		move.w	#make_art_tile(ArtTile_ArtNem_EggChoppers,1,0),obGfx(a1)
+		move.w	#ArtTile_ArtNem_EggChoppers|palette_line_1,obGfx(a1)
 		move.b	#4,obRender(a1)
 		move.b	#32,obActWid(a1)
 		move.b	#4,obPriority(a1)
