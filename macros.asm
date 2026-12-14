@@ -61,30 +61,30 @@ fillVRAM:	macro byte,start,end
 		endm
 
 ; macros for defining animated PLC script lists
-zoneanimstart macro {INTLABEL}
+zoneanimstart	macro {INTLABEL}
 __LABEL__ label *
 zoneanimcount := 0
 zoneanimcur := "__LABEL__"
 	dc.w zoneanimcount___LABEL__	; Number of scripts for a zone (-1)
-	endm
+		endm
 
-zoneanimend macro
+zoneanimend	macro
 zoneanimcount_{"\{zoneanimcur}"} = zoneanimcount-1
-	endm
+		endm
 
 zoneanimdeclanonid := 0
 
-zoneanimdecl macro duration,artaddr,vramaddr,numentries,numvramtiles
+zoneanimdecl	macro duration,artaddr,vramaddr,numentries,numvramtiles
 zoneanimdeclanonid := zoneanimdeclanonid + 1
 start:
 	dc.l (duration&$FF)<<24|artaddr
-	dc.w tiles_to_bytes(vramaddr)
+	dc.w vramaddr*tile_size
 	dc.b numentries, numvramtiles
 zoneanimcount := zoneanimcount + 1
-	endm
+		endm
 
 ; fills a region of 68k RAM with 0
-clearRAM macro startaddr,endaddr
+clearRAM	macro startaddr,endaddr
 	if startaddr>endaddr
 		fatal "Starting address of clearRAM \{startaddr} is after ending address \{endaddr}."
 	elseif startaddr==endaddr
@@ -274,7 +274,6 @@ incbin:		macro path
 ; macros to convert from tile index to art tiles, block mapping or VRAM address.
 make_block_tile function addr,flx,fly,pal,pri,((pri&1)<<15)|((pal&3)<<13)|((fly&1)<<12)|((flx&1)<<11)|(addr&tile_mask)
 make_block_tile_2p function addr,flx,fly,pal,pri,((pri&1)<<15)|((pal&3)<<13)|((fly&1)<<12)|((flx&1)<<11)|((addr&tile_mask)>>1)
-tiles_to_bytes function addr,((addr&$7FF)<<5)
 make_block_tile_pair function addr,flx,fly,pal,pri,((make_block_tile(addr,flx,fly,pal,pri)<<16)|make_block_tile(addr,flx,fly,pal,pri))
 make_block_tile_pair_2p function addr,flx,fly,pal,pri,((make_block_tile_2p(addr,flx,fly,pal,pri)<<16)|make_block_tile_2p(addr,flx,fly,pal,pri))
 

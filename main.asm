@@ -5439,7 +5439,7 @@ Map_Obj48:	include	"mappings/sprite/S1/GHZ Ball.asm"
 		jmpTos	; Empty
 ; ===========================================================================
 
-		include	"obj/S1/17 Spiked Pole Helix.asm"
+		include	"obj/Sonic 1/17 Spiked Pole Helix.asm"
 Map_Obj17:	include	"mappings/sprite/S1/Spiked Pole Helix.asm"
 
 		include	"obj/18 Platforms.asm"
@@ -5453,7 +5453,7 @@ Map_Obj18_EHZ:	include	"mappings/sprite/Platforms (EHZ).asm"
 ; ===========================================================================
 
 		include	"obj/1A Collapsing Platforms.asm"
-		include	"obj/S1/53 Collapsing Floors.asm"
+		include	"obj/Sonic 1/53 Collapsing Floors.asm"
 ; ---------------------------------------------------------------------------
 
 loc_8E58:
@@ -5573,7 +5573,7 @@ byte_949C:	dc.b   5,  0,  0,  0,  1,  2,  3,  3
 
 Map_Obj1C_01:	include	"mappings/sprite/obj1C.asm"
 
-		include	"obj/S1/2A SBZ Small Door.asm"
+		include	"obj/Sonic 1/2A SBZ Small Door.asm"
 
 Ani_Obj2A:	dc.w byte_9590-Ani_Obj2A
 		dc.w byte_959C-Ani_Obj2A
@@ -5585,9 +5585,9 @@ byte_959C:	dc.b   0,  0,  1,  2,  3,  4,  5,  6
 
 Map_Obj2A:	include	"mappings/sprite/S1/SBZ Small Door.asm"
 
-		include	"obj/S1/1E Ball Hog.asm"
-		include	"obj/S1/20 Cannonball.asm"
-		include	"obj/S1/24, 27 & 3F Explosions.asm"
+		include	"obj/Sonic 1/1E Ball Hog.asm"
+		include	"obj/Sonic 1/20 Cannonball.asm"
+		include	"obj/Sonic 1/24, 27 & 3F Explosions.asm"
 
 Ani_S1Obj1E:	dc.w byte_996C-Ani_S1Obj1E
 byte_996C:	dc.b   9,  0,  0,  2,  2,  3,  2,  0
@@ -5616,7 +5616,7 @@ Map_Obj29:	include	"mappings/sprite/Points.asm"
 		jmpTos	; Empty
 ; ===========================================================================
 
-		include	"obj/S1/1F Crabmeat.asm"
+		include	"obj/Sonic 1/1F Crabmeat.asm"
 ; ===========================================================================
 ; animation script
 Ani_obj1F:	dc.w byte_A30C-Ani_obj1F
@@ -5642,8 +5642,8 @@ byte_A327:	dc.b   1,  5,  6,$FF
 ; ---------------------------------------------------------------------------
 Map_obj1F:	include	"mappings/sprite/S1/Crabmeat.asm"
 
-		include	"obj/S1/22 Buzz Bomber.asm"
-		include	"obj/S1/23 Buzz Bomber Missile.asm"
+		include	"obj/Sonic 1/22 Buzz Bomber.asm"
+		include	"obj/Sonic 1/23 Buzz Bomber Missile.asm"
 ; ===========================================================================
 ; animation script
 Ani_obj22:	dc.w byte_A652-Ani_obj22
@@ -5672,8 +5672,8 @@ Map_obj23:	include	"mappings/sprite/S1/Buzz Bomber Missile.asm"
 ; ===========================================================================
 
 		include	"obj/25 & 37 Rings.asm"
-		include	"obj/S1/4B Giant Ring.asm"
-		include	"obj/S1/7C Ring Flash.asm"
+		include	"obj/Sonic 1/4B Giant Ring.asm"
+		include	"obj/Sonic 1/7C Ring Flash.asm"
 
 Ani_Obj25:	dc.w byte_ABEC-Ani_Obj25
 byte_ABEC:	dc.b   5,  4,  5,  6,  7,$FC
@@ -5810,7 +5810,7 @@ Map_Obj0E:	include "mappings/sprite/Title Sonic And Tails.asm"
 		jmpTos	; Empty
 ; ===========================================================================
 
-		include	"obj/S1/2B Chopper.asm"
+		include	"obj/Sonic 1/2B Chopper.asm"
 
 Ani_Obj2B:	dc.w byte_B7BA-Ani_Obj2B
 		dc.w byte_B7BE-Ani_Obj2B
@@ -5822,18 +5822,18 @@ byte_B7C2:	dc.b   7,  0,$FF
 
 Map_Obj2B:	include	"mappings/sprite/S1/Chopper.asm"
 
-		include	"obj/S1/2C Jaws.asm"
+		include	"obj/Sonic 1/2C Jaws.asm"
 
 Ani_Obj2C:	dc.b   0,  2,  7,  0,  1,  2,  3,$FF
 		even
 
 Map_Obj2C:	include	"mappings/sprite/S1/Jaws.asm"
 
-		include	"obj/S1/34 Title Cards.asm"
-		include	"obj/S1/39 Game Over.asm"
-		include	"obj/S1/3A Got Through Card.asm"
-		include	"obj/S1/7E Special Stage Results.asm"
-		include	"obj/S1/7F SS Result Chaos Emeralds.asm"
+		include	"obj/Sonic 1/34 Title Cards.asm"
+		include	"obj/Sonic 1/39 Game Over.asm"
+		include	"obj/Sonic 1/3A Got Through Card.asm"
+		include	"obj/Sonic 1/7E Special Stage Results.asm"
+		include	"obj/Sonic 1/7F SS Result Chaos Emeralds.asm"
 
 		include	"mappings/sprite/S1/Title Cards.asm"
 
@@ -5846,14 +5846,14 @@ Map_S1Obj7F:	include	"mappings/sprite/S1/SS Result Chaos Emeralds.asm"
 Map_Obj36:	include	"mappings/sprite/Spikes.asm"
 
 
-		include	"obj/S1/3B Purple Rock.asm"
+		include	"obj/Sonic 1/3B Purple Rock.asm"
 Map_Obj3B:	include	"mappings/sprite/S1/Purple Rock.asm"
 
 		jmpTos0	; Empty
 ; ===========================================================================
 
-		include	"obj/S1/3C Smashable Wall.asm"
-		include	"obj/S1/sub SmashObject.asm"
+		include	"obj/Sonic 1/3C Smashable Wall.asm"
+		include	"obj/Sonic 1/sub SmashObject.asm"
 
 Obj3C_FragSpdRight:dc.w	 $400,-$500
 		dc.w  $600,-$100
@@ -7389,7 +7389,7 @@ byte_D7FA:	dc.b   8,  8,  8,  8
 		dc.b $20,$20,$20,$20
 ; ===========================================================================
 
-		include	"obj/S1/sub ChkObjectVisible.asm"
+		include	"obj/Sonic 1/sub ChkObjectVisible.asm"
 
 		jmpTos	; Empty
 
@@ -8854,7 +8854,7 @@ word_EB96_End
 
 	even
 
-		include	"obj/S1/42 Newtron.asm"
+		include	"obj/Sonic 1/42 Newtron.asm"
 ; ===========================================================================
 ; animation script
 Ani_obj42:	dc.w byte_ED7C-Ani_obj42
@@ -8874,7 +8874,7 @@ byte_ED8F:	dc.b $13,  0,  1,  1,  2,  1,  1,  0
 ; ---------------------------------------------------------------------------
 Map_obj42:	include	"mappings/sprite/S1/Newtron.asm"
 
-		include	"obj/S1/44 GHZ Edge Walls.asm"
+		include	"obj/Sonic 1/44 GHZ Edge Walls.asm"
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Sprite mappings
@@ -8905,7 +8905,7 @@ Map_obj0D:	include	"mappings/sprite/Signpost.asm"
 		jmpTos	; Empty
 ; ===========================================================================
 
-		include	"obj/S1/40 Moto Bug.asm"
+		include	"obj/Sonic 1/40 Moto Bug.asm"
 ; ===========================================================================
 ; animation script
 Ani_obj40:	dc.w byte_F386-Ani_obj40
@@ -9749,7 +9749,7 @@ byte_11E54:	dc.b   2,$81,$82,$83,$84,$FF
 		jmpTos	JmpTo2_KillCharacter
 ; ===========================================================================
 
-		include	"obj/S1/0A Drowning Countdown.asm"
+		include	"obj/Sonic 1/0A Drowning Countdown.asm"
 
 ; =============== S U B	R O U T	I N E =======================================
 
@@ -9817,7 +9817,7 @@ byte_123A7:	dc.b  $E,  1,  2,  3,  4,$FC
 Map_Obj0A_Countdown:	include	"mappings/sprite/S1/Drowning Countdown.asm"
 
 		include	"obj/38 Shield and Invincibility.asm"
-		include	"obj/S1/4A Special Stage Entry (Unused).asm"
+		include	"obj/Sonic 1/4A Special Stage Entry (Unused).asm"
 		include	"obj/08 Water Splash.asm"
 ; ===========================================================================
 ; animation script
@@ -10361,13 +10361,13 @@ locret_134C4:
 		include	"obj/79 Lamppost.asm"
 Map_Obj79:	include	"mappings/sprite/Lamppost.asm"
 
-		include	"obj/S1/7D Hidden Bonuses.asm"
+		include	"obj/Sonic 1/7D Hidden Bonuses.asm"
 Map_Obj7D:	include	"mappings/sprite/S1/Hidden Bonuses.asm"
 
 		jmpTos	; Empty
 ; ===========================================================================
 
-		include	"obj/S1/47 Bumper.asm"
+		include	"obj/Sonic 1/47 Bumper.asm"
 ; ---------------------------------------------------------------------------
 Ani_Bump:	dc.w byte_13988-Ani_Bump
 		dc.w byte_1398B-Ani_Bump
@@ -10380,7 +10380,7 @@ Map_Bump:	include	"mappings/sprite/S1/Bumper.asm"
 		jmpTos	; Empty
 ; ===========================================================================
 
-		include	"obj/S1/64 Bubbles.asm"
+		include	"obj/Sonic 1/64 Bubbles.asm"
 ; ---------------------------------------------------------------------------
 Ani_Bub:	dc.w byte_13CD0-Ani_Bub
 		dc.w byte_13CD5-Ani_Bub
@@ -10726,13 +10726,13 @@ Map_obj54:	include	"mappings/sprite/Snail.asm"
 
 ; ===========================================================================
 
-		include	"obj/S1/8A Credits.asm"
+		include	"obj/Sonic 1/8A Credits.asm"
 Map_Cred:	include	"mappings/sprite/S1/Credits.asm"
 ; ===========================================================================
 		jmpTos	JmpTo5_Adjust2PArtPointer
 ; ===========================================================================
 
-		include "obj/S1/3D Boss - Green Hill (part 1).asm"
+		include "obj/Sonic 1/3D Boss - Green Hill (part 1).asm"
 
 ; =============== S U B	R O U T	I N E =======================================
 
@@ -10781,8 +10781,8 @@ BossMove:
 		rts
 ; End of function BossMove
 
-		include "obj/S1/3D Boss - Green Hill (part 2).asm"
-		include "obj/S1/48 Eggman's Swinging Ball.asm"
+		include "obj/Sonic 1/3D Boss - Green Hill (part 2).asm"
+		include "obj/Sonic 1/48 Eggman's Swinging Ball.asm"
 
 Ani_Eggman:	dc.w byte_192E0-Ani_Eggman
 		dc.w byte_192E3-Ani_Eggman
@@ -10817,7 +10817,7 @@ Map_BossItems:	include	"mappings/sprite/S1/Boss Items.asm"
 		jmpTos0	JmpTo3_Adjust2PArtPointer2,JmpTo6_Adjust2PArtPointer
 ; ===========================================================================
 
-		include	"obj/S1/3E Prison Capsule.asm"
+		include	"obj/Sonic 1/3E Prison Capsule.asm"
 
 Ani_Pri:	dc.w byte_19730-Ani_Pri
 		dc.w byte_19730-Ani_Pri
@@ -11401,7 +11401,7 @@ Map_SS_Down:	include	"mappings/sprite/S1/SS DOWN Block.asm"
 		jmpTos	; Empty
 ; ===========================================================================
 
-		include	"obj/S1/09 Sonic in Special Stage.asm"
+		include	"obj/Sonic 1/09 Sonic in Special Stage.asm"
 		include	"obj/10.asm"
 
 		jmpTos0	JmpTo8_Adjust2PArtPointer
@@ -12863,7 +12863,7 @@ Map_Obj54_PB:	include	"mappings/sprite/Snail.asm"
 		even
 
 	phase $17CC4
-		include	"leftovers/obj/S1/3D Boss - Green Hill (part 1).asm"
+		include	"leftovers/obj/Sonic 1/3D Boss - Green Hill (part 1).asm"
 
 ; =============== S U B	R O U T	I N E =======================================
 
@@ -12912,8 +12912,8 @@ BossMove_PB:
 		rts
 ; End of function BossMove_PB
 
-		include "leftovers/obj/S1/3D Boss - Green Hill (part 2).asm"
-		include "leftovers/obj/S1/48 Eggman's Swinging Ball.asm"
+		include "leftovers/obj/Sonic 1/3D Boss - Green Hill (part 2).asm"
+		include "leftovers/obj/Sonic 1/48 Eggman's Swinging Ball.asm"
 
 Ani_Eggman_PB:	dc.w .byte_192E0-Ani_Eggman_PB
 		dc.w .byte_192E3-Ani_Eggman_PB
@@ -12951,7 +12951,7 @@ Map_BossItems_PB:	include	"mappings/sprite/S1/Boss Items.asm"
 		even
 
 	phase $175A8
-		include	"leftovers/obj/S1/8A Credits.asm"
+		include	"leftovers/obj/Sonic 1/8A Credits.asm"
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
 ; Sprite mappings
@@ -13151,7 +13151,7 @@ Map_Obj55_PB2:	include	"mappings/sprite/EHZ Boss Ship.asm"
 		even
 
 	phase $184AC
-		include	"leftovers/obj/S1/3E Prison Capsule.asm"
+		include	"leftovers/obj/Sonic 1/3E Prison Capsule.asm"
 
 Ani_Pri_PB:	dc.w .byte_19730-Ani_Pri_PB
 		dc.w .byte_19730-Ani_Pri_PB
@@ -14451,7 +14451,7 @@ APM_HPZ_PB_End:
 		even
 
 	phase $19A22
-		include	"leftovers/obj/S1/09 Sonic in Special Stage.asm"
+		include	"leftovers/obj/Sonic 1/09 Sonic in Special Stage.asm"
 		include	"leftovers/obj/10.asm"
 
 	dephase
@@ -14501,7 +14501,7 @@ AddPoints_PB:
 		addq.b	#1,(v_lives).w
 		addq.b	#1,(f_lifecount).w
 		move.w	#bgm_ExtraLife,d0
-		jmp	($12F6).l	;	QueueSound1
+		jmp	($12F6).l			; QueueSound1
 
 .noextralife:
 		rts

@@ -45,10 +45,8 @@ locret_B3E2:
 ; This is also dead code because the routine is never actually reached, therefore
 ; this routine goes unused.
 
-; Oddly, this is actually less optimized than what Sonic 1 uses as the subi is a subq
-; in Sonic 1, this could potentially be caused by the parameters for the compiler at the time.
 loc_B3E4:
-		subi.w	#8,obScreenY(a0)
+		subi.w	#8,obScreenY(a0)	; in Sonic 1, this was the original way that subtraction and addition was formatted.
 		cmpi.w	#$96,obScreenY(a0)
 		bne.s	loc_B3F6
 		addq.b	#2,obRoutine(a0)

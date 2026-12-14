@@ -74,7 +74,7 @@ ptr_PLC_FZBoss:		dc.w $1C320-ArtLoadCues
 
 plcm:	macro gfx,vram
 	dc.l gfx
-	dc.w tiles_to_bytes(vram)
+	dc.w vram*tile_size
 	endm
 ; --------------------------------------------------------------------------------------
 ; PATTERN LOAD REQUEST LIST

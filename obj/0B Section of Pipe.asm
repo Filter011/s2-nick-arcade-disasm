@@ -8,9 +8,9 @@ Obj0B:
 		move.w	Obj0B_Index(pc,d0.w),d1
 		jmp	Obj0B_Index(pc,d1.w)
 ; ---------------------------------------------------------------------------
-Obj0B_Index:	dc.w loc_141C8-Obj0B_Index
-		dc.w loc_1421C-Obj0B_Index
-		dc.w loc_1422A-Obj0B_Index
+Obj0B_Index:	dc.w	loc_141C8-Obj0B_Index
+		dc.w	loc_1421C-Obj0B_Index
+		dc.w	loc_1422A-Obj0B_Index
 ; ---------------------------------------------------------------------------
 
 obj0B_duration_current = objoff_30

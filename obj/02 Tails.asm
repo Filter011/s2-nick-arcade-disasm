@@ -2025,8 +2025,6 @@ TailsAni_Float4:	dc.b   3,  1,  2,  3,  4,  5,  6,  7,  8,$FF
 ; Tails' Tails pattern loading subroutine
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 ; LoadTailsDynPLC_F600:
 LoadTailsTailsDynPLC:
 		moveq	#0,d0
@@ -2040,16 +2038,13 @@ LoadTailsTailsDynPLC:
 		move.w	(a2)+,d5
 		subq.w	#1,d5
 		bmi.s	locret_11D7C
-		move.w	#tiles_to_bytes(ArtTile_TailsTails),d4
+		move.w	#ArtTile_TailsTails*tile_size,d4
 		bra.s	TPLC_ReadEntry
 ; End of function LoadTailsTailsDynPLC
 
 ; ---------------------------------------------------------------------------
 ; Tails pattern loading subroutine
 ; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
 
 LoadTailsDynPLC:
 		moveq	#0,d0
@@ -2063,7 +2058,7 @@ LoadTailsDynPLC:
 		move.w	(a2)+,d5
 		subq.w	#1,d5
 		bmi.s	locret_11D7C
-		move.w	#tiles_to_bytes(ArtTile_Tails),d4
+		move.w	#ArtTile_Tails*tile_size,d4
 ; loc_11D50:
 TPLC_ReadEntry:
 		moveq	#0,d1

@@ -2062,9 +2062,6 @@ SonicAni_S1Float4:
 ; Sonic pattern loading subroutine
 ; ---------------------------------------------------------------------------
 
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-
 LoadSonicDynPLC:
 		moveq	#0,d0
 		move.b	obFrame(a0),d0
@@ -2077,7 +2074,7 @@ LoadSonicDynPLC:
 		move.w	(a2)+,d5
 		subq.w	#1,d5
 		bmi.s	locret_10C34
-		move.w	#tiles_to_bytes(ArtTile_Sonic),d4
+		move.w	#ArtTile_Sonic*tile_size,d4
 ; loc_10C08:
 SPLC_ReadEntry:
 		moveq	#0,d1
