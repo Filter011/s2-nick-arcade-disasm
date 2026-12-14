@@ -10722,51 +10722,8 @@ Map_obj54:	include	"mappings/sprite/Snail.asm"
 		jmpTos0	JmpTo8_DeleteObject,JmpTo2_FindNextFreeObj,JmpTo10_AnimateSprite,JmpTo2_Adjust2PArtPointer2,JmpTo2_MarkObjGone_P1,JmpTo4_Adjust2PArtPointer,JmpTo7_ObjectMoveAndFall,JmpTo10_ObjectMove
 ; ===========================================================================
 
-		include	"obj/57 EHZ Boss (Part 3).asm"
-		include	"obj/58 EHZ Boss (Part 4).asm"
+		include	"obj/55, 56, 57, 58 EHZ Boss.asm"
 
-Ani_Obj58:	dc.w byte_18000-Ani_Obj58
-		dc.w byte_18004-Ani_Obj58
-		dc.w byte_1801A-Ani_Obj58
-byte_18000:	dc.b   1,  5,  6,$FF
-byte_18004:	dc.b   1,  1,  1,  1,  2,  2,  2,  3,  3,  3,  4,  4,  4,  0,  0,  0
-		dc.b   0,  0,  0,  0,  0,$FF
-byte_1801A:	dc.b   1,  0,  0,  0,  0,  0,  0,  0,  0,  4,  4,  4,  3,  3,  3,  2
-		dc.b   2,  2,  1,  1,  1,  5,  6,$FE,  2
-		even
-
-Map_Obj58:	include	"mappings/sprite/EHZ Boss Blades.asm"
-
-Ani_Obj58a:	dc.w byte_1810E-Ani_Obj58a
-		dc.w byte_18113-Ani_Obj58a
-		dc.w byte_18117-Ani_Obj58a
-byte_1810E:	dc.b   5,  1,  2,  3,$FF
-byte_18113:	dc.b   1,  4,  5,$FF
-byte_18117:	dc.b   1,  6,  7,$FF
-		even
-
-Map_Obj58a:	include	"mappings/sprite/EHZ Boss Drill.asm"
-
-		jmpTos0	JmpTo7_DisplaySprite,JmpTo9_DeleteObject,JmpTo8_MarkObjGone,JmpTo3_FindNextFreeObj,JmpTo11_AnimateSprite,JmpTo8_ObjectMoveAndFall
-; ===========================================================================
-
-		include	"obj/55 EHZ Boss (Part 1).asm"
-		include	"obj/56 EHZ Boss (Part 2).asm"
-
-Map_Obj55a:	include	"mappings/sprite/EHZ Boss Exhaust.asm"
-Map_Obj55b:	include	"mappings/sprite/EHZ Boss Unknown.asm"
-
-Map_Obj56:	include	"mappings/sprite/EHZ Boss Unknown 2.asm"
-
-Ani_Obj55a:	dc.w byte_1855E-Ani_Obj55a
-		dc.w byte_18561-Ani_Obj55a
-byte_1855E:	dc.b  $F,  0,$FF
-byte_18561:	dc.b   7,  1,  2,$FF
-		even
-
-Map_Obj55:	include	"mappings/sprite/EHZ Boss Ship.asm"
-; ---------------------------------------------------------------------------
-		jmpTos	JmpTo8_DisplaySprite,JmpTo10_DeleteObject
 ; ===========================================================================
 
 		include	"obj/S1/8A Credits.asm"
